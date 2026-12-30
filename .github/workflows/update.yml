@@ -1,0 +1,80 @@
+name: Keep the site current
+
+on:
+  schedule:
+    - cron: "17 13 * * *" # 7:17 AM Central, 8:17 AM in summer
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+  pull_request: # tries out changes to the updater without publishing anything
+    paths: ["tools/**", ".github/workflows/update.yml"]
+
+permissions: {}
+
+concurrency:
+  group: update-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+
+jobs:
+  update:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+      pages: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Install the PDF reader for council minutes
+        continue-on-error: true # headlines still publish without it
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Update headlines and draft changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash tools/daily.sh
+
+  check:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the site is up
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: The website needs attention
+        run: |
+          open=$(gh issue list --state open --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if python3 tools/update.py check > result.txt; then
+            cat result.txt
+            if [ -n "$open" ]; then gh issue close "$open" --comment "The site is working again."; fi
+          else
+            cat result.txt
+            if [ -z "$open" ]; then gh issue create --title "$TITLE" --body-file result.txt; fi
+          fi
+
+  try-out:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: python3 -m unittest discover -s tools -v
+      - run: python3 tools/update.py headlines
+      - name: Draft with Ollama, without publishing
+        env:
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+        run: |
+          python3 tools/update.py draft --dry-run --body draft.md
+          if [ -f draft.md ]; then cat draft.md >> "$GITHUB_STEP_SUMMARY"; fi

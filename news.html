@@ -23,22 +23,11 @@
     <meta property="twitter:title" content="News & Updates - Salix Data Center">
     <meta property="twitter:description" content="Track the latest news, city council votes, timeline updates, and legal actions regarding the proposed Salix, Iowa Data Center.">
 
-    <link rel="stylesheet" href="assets/main.css?v=3">
+    <link rel="stylesheet" href="assets/main.css?v=4">
     <script src="assets/nav.js"></script>
     
-    <!-- Inline styles for dynamic news cards, timeline, and search bar -->
+    <!-- Inline styles for the timeline -->
     <style>
-        .news-date { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; display: block; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-        .news-link { color: var(--accent); text-decoration: none; font-weight: 600; display: inline-block; margin-top: 1rem; }
-        .news-link:hover { text-decoration: underline; }
-        .loading-text { font-style: italic; color: var(--text-muted); }
-
-        /* Search Bar Component */
-        .news-controls { margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; background-color: var(--card-bg); padding: 1rem 1.5rem; border-radius: 8px; border: 1px solid var(--border-color); flex-wrap: wrap;}
-        .news-controls input[type="text"] { flex-grow: 1; padding: 0.65rem 1rem; border-radius: 4px; border: 1px solid var(--border-color); background-color: var(--bg-color); color: var(--text-color); font-family: inherit; font-size: 0.95rem; min-width: 200px;}
-        .news-controls input[type="text"]:focus { outline: 2px solid var(--accent); border-color: transparent; }
-        .news-controls button { padding: 0.65rem 1.5rem; border-radius: 4px; border: none; background-color: var(--accent); color: white; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
-        .news-controls button:hover { opacity: 0.9; }
 
         /* ==========================================
             Vertical Timeline Component
@@ -64,18 +53,293 @@
         <hr>
 
         <h2>Live Community Coverage</h2>
-        <p style="margin-bottom: 1.5rem;"><em>Auto-updating live news coverage regarding the proposed Salix data center footprint.</em></p>
+        <p style="margin-bottom: 1.5rem;"><em>Headlines from local news outlets, checked daily. Last updated <!-- UPDATED:START -->December 30, 2026<!-- UPDATED:END -->.</em></p>
         
         <!-- Contextual Search Box -->
         <div class="news-controls">
             <label for="news-search" style="font-weight: 600; color: var(--text-color);">Filter coverage: </label>
-            <input type="text" id="news-search" placeholder="e.g. lawsuit, water, Google, moratorium..." aria-label="Filter news keywords">
-            <button id="search-btn">Filter News</button>
+            <input type="text" id="news-search" placeholder="e.g. Google, judge, moratorium..." aria-label="Filter news keywords">
+            <button id="news-toggle" type="button" aria-controls="live-news-feed" hidden>Show all</button>
         </div>
 
-        <!-- Live News Container (Strict Dynamic Bing Feed: Top 4 by Date) -->
         <div id="live-news-feed" class="card-grid">
-            <p class="loading-text" id="news-loading">Fetching live articles from Bing News...</p>
+            <!-- HEADLINES:START - written daily by tools/update.py, edits here are overwritten -->
+            <div class="card news-card">
+                <span class="news-date">Dec 30, 2026 &bull; KSCJ 1360</span>
+                <h3>WOODBURY OFFICIALS SWORN INTO OFFICE</h3>
+                <a href="https://kscj.com/2026/12/30/woodbury-officials-sworn-into-office/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: WOODBURY OFFICIALS SWORN INTO OFFICE">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card">
+                <span class="news-date">Dec 29, 2026 &bull; KTIV</span>
+                <h3>Matthew Ung, a Woodbury County Supervisor, releases book about political corruption and its causes</h3>
+                <a href="https://www.ktiv.com/2026/12/29/matthew-ung-woodbury-county-supervisor-releases-book-about-political-corruption-its-causes/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Matthew Ung, a Woodbury County Supervisor, releases book about political corruption and its causes">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card">
+                <span class="news-date">Dec 29, 2026 &bull; KTIV</span>
+                <h3>Four Woodbury County officials take oaths of office</h3>
+                <a href="https://www.ktiv.com/2026/12/30/four-woodbury-county-officials-take-oaths-office/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Four Woodbury County officials take oaths of office">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card">
+                <span class="news-date">Dec 29, 2026 &bull; Sioux City Journal</span>
+                <h3>DeWitt, Bittinger, Loomis, Bertrand sworn into office Tuesday</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_bca5e814-cbd8-40e5-aaa6-10b877a0237f.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: DeWitt, Bittinger, Loomis, Bertrand sworn into office Tuesday">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card">
+                <span class="news-date">Dec 28, 2026 &bull; KSCJ 1360</span>
+                <h3>UNG RELEASES “GOVERNANCE OF THE SOUL”</h3>
+                <a href="https://kscj.com/2026/12/28/ung-releases-governance-of-the-soul/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: UNG RELEASES “GOVERNANCE OF THE SOUL”">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card">
+                <span class="news-date">Dec 28, 2026 &bull; KCAU 9 News</span>
+                <h3>Former Woodbury County Supervisor releases debut book</h3>
+                <a href="https://www.kcau9.com/news/local-news/former-woodbury-county-supervisor-releases-debut-book/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Former Woodbury County Supervisor releases debut book">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 24, 2026 &bull; Sioux City Journal</span>
+                <h3>View the Woodbury County Board of Supervisors agenda for Dec. 29</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_9aba583f-8451-4c81-b19c-21e53a8f1aa2.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: View the Woodbury County Board of Supervisors agenda for Dec. 29">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 23, 2026 &bull; KSCJ 1360</span>
+                <h3>WOODBURY COUNTY APPROVES MOVE OF 9-1-1 BACKUP SITE</h3>
+                <a href="https://kscj.com/2026/12/23/woodbury-county-approves-move-of-9-1-1-backup-site/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: WOODBURY COUNTY APPROVES MOVE OF 9-1-1 BACKUP SITE">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 23, 2026 &bull; Sioux City Journal</span>
+                <h3>Sioux City Council approves data center zoning ordinance</h3>
+                <a href="https://siouxcityjournal.com/news/local/article_d23a4f80-c795-4e42-979f-14dbd3f70a27.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Sioux City Council approves data center zoning ordinance">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 22, 2026 &bull; KSCJ 1360</span>
+                <h3>SIOUX CITY COUNCIL PASSES DATA CENTER ORDINANCE AMENDMENT</h3>
+                <a href="https://kscj.com/2026/12/22/sioux-city-council-passes-data-center-ordinance-amendment/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: SIOUX CITY COUNCIL PASSES DATA CENTER ORDINANCE AMENDMENT">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 19, 2026 &bull; Sioux City Journal</span>
+                <h3>State board dismisses two complaints against City of Salix, one still pending</h3>
+                <a href="https://siouxcityjournal.com/news/local/article_966138a0-863d-415c-89f5-9f69b4407716.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: State board dismisses two complaints against City of Salix, one still pending">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 18, 2026 &bull; KCAU 9 News</span>
+                <h3>Iowa Public Information Board dismisses complaints regarding Salix City Council</h3>
+                <a href="https://www.kcau9.com/news/local-news/iowa-public-information-board-dismisses-complaints-regarding-salix-city-council/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Iowa Public Information Board dismisses complaints regarding Salix City Council">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 16, 2026 &bull; KSCJ 1360</span>
+                <h3>PathOne Data Centers gets first permit in northwest Iowa</h3>
+                <a href="https://kscj.com/2026/12/16/pathone-data-centers-gets-first-permit-in-northwest-iowa/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: PathOne Data Centers gets first permit in northwest Iowa">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 11, 2026 &bull; KSCJ 1360</span>
+                <h3>MidAmerican Energy seeks approval to charge data centers for infrastructure costs</h3>
+                <a href="https://kscj.com/2026/12/11/midamerican-energy-seeks-approval-to-charge-data-centers-for-infrastructure-costs/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: MidAmerican Energy seeks approval to charge data centers for infrastructure costs">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 11, 2026 &bull; Sioux City Journal</span>
+                <h3>Google presents initial data center site study results to Salix</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_476dffa6-3dd5-4e9a-a2c8-72166981cd2c.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Google presents initial data center site study results to Salix">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 11, 2026 &bull; Sioux City Journal</span>
+                <h3>Google addresses improperly installed traffic study cameras in Salix</h3>
+                <a href="https://siouxcityjournal.com/news/local/article_171ffd26-6400-476e-8fa7-4d5f2e0f32d0.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Google addresses improperly installed traffic study cameras in Salix">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 10, 2026 &bull; Sioux City Journal</span>
+                <h3>Woodbury County Board of Supervisors to hear from Google in January</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_fd48440e-6009-4c99-b7ba-4d6a87b399d5.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Woodbury County Board of Supervisors to hear from Google in January">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 10, 2026 &bull; Sioux City Journal</span>
+                <h3>UPDATED: Judge rules no data center moratorium exists in Salix</h3>
+                <a href="https://siouxcityjournal.com/news/local/crime-courts/article_5328a759-fa59-4d8e-934f-f8ae67062445.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: UPDATED: Judge rules no data center moratorium exists in Salix">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 9, 2026 &bull; KCAU 9 News</span>
+                <h3>Residents and council hear from Google at Salix City Council meeting</h3>
+                <a href="https://www.kcau9.com/news/local-news/residents-and-council-hear-from-google-at-salix-city-council-meeting/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Residents and council hear from Google at Salix City Council meeting">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 9, 2026 &bull; Iowa Capital Dispatch</span>
+                <h3>MidAmerican seeks to shield utility customers from data center energy costs</h3>
+                <a href="https://iowacapitaldispatch.com/2026/12/09/midamerican-seeks-to-shield-utility-customers-from-data-center-energy-costs/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: MidAmerican seeks to shield utility customers from data center energy costs">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 8, 2026 &bull; KCAU 9 News</span>
+                <h3>Woodbury County judge makes ruling in Salix data center dispute</h3>
+                <a href="https://www.kcau9.com/news/local-news/woodbury-county-judge-makes-ruling-in-salix-data-center-dispute/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Woodbury County judge makes ruling in Salix data center dispute">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 8, 2026 &bull; KCAU 9 News</span>
+                <h3>Supervisors approve Google to showcase proposed data center project</h3>
+                <a href="https://www.kcau9.com/news/local-news/supervisors-approve-google-to-showcase-proposed-data-center-project/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Supervisors approve Google to showcase proposed data center project">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 8, 2026 &bull; KSCJ 1360</span>
+                <h3>CITY COUNCIL APPROVES 1ST READING OF DATA CENTER ORDINANCE</h3>
+                <a href="https://kscj.com/2026/12/08/city-council-approves-1st-reading-of-data-center-ordinance/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: CITY COUNCIL APPROVES 1ST READING OF DATA CENTER ORDINANCE">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 7, 2026 &bull; KSCJ 1360</span>
+                <h3>Data center zoning debate goes before Sioux City leaders</h3>
+                <a href="https://kscj.com/2026/12/07/data-center-zoning-debate-goes-before-sioux-city-leaders/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Data center zoning debate goes before Sioux City leaders">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 6, 2026 &bull; Sioux City Journal</span>
+                <h3>View the Woodbury County Board of Supervisors agenda for Dec. 8</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_7dd28b21-2804-4599-80c4-168ab31c5e4d.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: View the Woodbury County Board of Supervisors agenda for Dec. 8">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 3, 2026 &bull; Sioux City Journal</span>
+                <h3>Woodbury County receives $3M in jail construction settlement funds</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_02b3bd8c-32f4-4e1a-ac8e-acbbb3709f57.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Woodbury County receives $3M in jail construction settlement funds">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Dec 2, 2026 &bull; KSCJ 1360</span>
+                <h3>FINANCIAL SETTLEMENT FINALIZED FOR WOODBURY COUNTY L-E-C</h3>
+                <a href="https://kscj.com/2026/12/02/financial-settlement-finalized-for-woodbury-county-l-e-c/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: FINANCIAL SETTLEMENT FINALIZED FOR WOODBURY COUNTY L-E-C">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 23, 2026 &bull; KSCJ 1360</span>
+                <h3>COMPANY RECLAIMS SEIZED SALIX TRAFFIC CAMERAS &amp; PAYS DAMAGES</h3>
+                <a href="https://kscj.com/2026/11/23/company-reclaims-seized-salix-traffic-cameras-pays-damages/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: COMPANY RECLAIMS SEIZED SALIX TRAFFIC CAMERAS &amp; PAYS DAMAGES">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 18, 2026 &bull; Radio Iowa</span>
+                <h3>Unauthorized traffic cameras are removed from the streets of Salix</h3>
+                <a href="https://www.radioiowa.com/2026/11/18/unauthorized-traffic-cameras-are-removed-from-the-streets-of-salix/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Unauthorized traffic cameras are removed from the streets of Salix">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 18, 2026 &bull; Sioux City Journal</span>
+                <h3>Surveillance cameras &#x27;illegally&#x27; installed in county right-of-way in Salix for &#x27;proposed data center&#x27;</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_eaa7b05d-c0bb-4c74-8f65-a76489330889.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Surveillance cameras &#x27;illegally&#x27; installed in county right-of-way in Salix for &#x27;proposed data center&#x27;">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 18, 2026 &bull; Sioux City Journal</span>
+                <h3>Company who installed cameras for traffic study Salix provides clarification</h3>
+                <a href="https://siouxcityjournal.com/news/local/article_d33b5f2d-9bc5-4e77-82d9-80021d49abe2.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Company who installed cameras for traffic study Salix provides clarification">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 17, 2026 &bull; KSCJ 1360</span>
+                <h3>16 TRAFFIC COUNT CAMERAS REMOVED FROM SALIX ROADWAYS</h3>
+                <a href="https://kscj.com/2026/11/17/16-traffic-count-cameras-removed-from-salix-roadways/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: 16 TRAFFIC COUNT CAMERAS REMOVED FROM SALIX ROADWAYS">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 15, 2026 &bull; Sioux City Journal</span>
+                <h3>View the Woodbury County Board of Supervisors agenda for Nov. 17</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_61c8dba3-2714-4182-a68c-cf230fbc042c.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: View the Woodbury County Board of Supervisors agenda for Nov. 17">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 11, 2026 &bull; Sioux City Journal</span>
+                <h3>Woodbury County holds town hall in Salix regarding future data center regulations</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_405355e8-84bd-41ad-bd98-39eec1886456.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Woodbury County holds town hall in Salix regarding future data center regulations">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 8, 2026 &bull; KSCJ 1360</span>
+                <h3>DATA CENTER ZONING COMMISSION TOWN HALL TO BE HELD IN SALIX</h3>
+                <a href="https://kscj.com/2026/11/08/data-center-zoning-commission-town-hall-to-be-held-in-salix/" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: DATA CENTER ZONING COMMISSION TOWN HALL TO BE HELD IN SALIX">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 5, 2026 &bull; Sioux City Journal</span>
+                <h3>Republicans retain control of Woodbury County Board of Supervisors</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/elections/article_0ee15804-b726-4442-8316-e35f00b96a93.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Republicans retain control of Woodbury County Board of Supervisors">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 4, 2026 &bull; Sioux City Journal</span>
+                <h3>DeWitt, Bittinger, elected to Woodbury County Board of Supervisors</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/elections/article_b926be12-eaf5-4716-9b03-b221f075c450.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: DeWitt, Bittinger, elected to Woodbury County Board of Supervisors">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 2, 2026 &bull; Sioux City Journal</span>
+                <h3>Woodbury County Board of Supervisors District 4: Kolby DeWitt vs Brittney Wilson</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/elections/article_2061da3f-2305-4a44-9365-e7898e1e4768.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Woodbury County Board of Supervisors District 4: Kolby DeWitt vs Brittney Wilson">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 2, 2026 &bull; Sioux City Journal</span>
+                <h3>Woodbury County Board of Supervisors District 2: Daniel Bittinger vs Jody House</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/elections/article_da648eb6-82f4-4222-87da-2c29693acd37.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: Woodbury County Board of Supervisors District 2: Daniel Bittinger vs Jody House">Read Full Article &rarr;</a>
+            </div>
+            <div class="card news-card" hidden>
+                <span class="news-date">Nov 1, 2026 &bull; Sioux City Journal</span>
+                <h3>View the Woodbury County Board of Supervisors agenda for Nov. 3</h3>
+                <a href="https://siouxcityjournal.com/news/local/government-politics/article_52bf6140-0dd9-482b-8b48-7dc65e99d616.html" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: View the Woodbury County Board of Supervisors agenda for Nov. 3">Read Full Article &rarr;</a>
+            </div>
+            <!-- HEADLINES:END -->
+        </div>
+        <p id="news-empty" class="loading-text" hidden>No headlines match that filter.</p>
+
+        <hr>
+
+        <h2>Recent City Council Meetings</h2>
+        <p class="meetings-intro">What the Salix City Council discussed and decided, and how each member voted where the city's minutes record it. Select a meeting to open it. You can also read the <a href="https://salixiowa.com/council-meeting-minutes" target="_blank" rel="noopener noreferrer">city's full minutes</a> or <a href="https://www.youtube.com/@kevinhurley7345/search?query=Salix" target="_blank" rel="noopener noreferrer">watch recordings</a>.</p>
+
+        <div class="meetings">
+            <!-- MEETINGS:START - newest first; entries can be edited by hand -->
+            <details class="meeting" open>
+                <summary><span class="meeting-date">December 9, 2026 &bull; Regular meeting</span> Google presents site studies; two-acre annexation moves ahead</summary>
+                <ul>
+                    <li>Google's engineering firm, Kimley-Horn, presented three studies of the 900-acre site. It reported 27 wetlands totaling about 10.5 acres, no streams, and no significant contamination, though it did note some "business environmental risks."</li>
+                    <li>The firm found no suitable habitat for federally protected species. It did find about 5.7 acres of potential barn owl habitat and 5.5 acres of potential northern long-eared bat habitat.</li>
+                    <li>Google's Trent Fellers said the company "missed the mark" in November, when a subcontractor put up 16 traffic counters without notice or permits.</li>
+                    <li>The council approved a request for a traffic study along Old Highway 75. Engineers are to notify the city well before any cameras go up.</li>
+                    <li>The council voted 3-1 to move forward with a request to annex one home on about two acres. Council Member Gene Monk's motion to table it, citing the pending annexation lawsuit, failed.</li>
+                    <li><em>The city has not posted official minutes for this meeting yet. This summary is based on news coverage.</em></li>
+                </ul>
+                <p class="meeting-sources">Sources: <a href="https://www.ktiv.com/2026/12/10/salix-city-council-gets-update-google-possible-data-center/" target="_blank" rel="noopener noreferrer">KTIV</a> &bull; <a href="https://www.kcau9.com/news/local-news/residents-and-council-hear-from-google-at-salix-city-council-meeting/" target="_blank" rel="noopener noreferrer">KCAU 9 News</a></p>
+            </details>
+            <details class="meeting">
+                <summary><span class="meeting-date">November 12, 2026 &bull; Regular meeting</span> Google to cover data center bills; advisory board voted down</summary>
+                <ul>
+                    <li>The council unanimously approved data center bills to be paid or reimbursed by Google under the October agreement.</li>
+                    <li>Members discussed a data center advisory board and decided any such group should be independent, not run by the city. The motion to create one then failed, with every member voting no.</li>
+                    <li>The council discussed how to review the proposals (RFP responses) due by the end of November.</li>
+                    <li>Google said its site studies were beginning and that a planned bus tour was postponed to early 2027. MidAmerican Energy said it is also studying the annexed land.</li>
+                    <li>Resolution 2026-22, setting fees for open records requests, passed 5-0.</li>
+                    <li>A request to video record council meetings was moved to the December agenda.</li>
+                </ul>
+                <p class="meeting-sources">Sources: <a href="https://salixiowa.com/documents/500/November_2026_Meeting_Agenda___Minutes.pdf" target="_blank" rel="noopener noreferrer">Agenda and minutes (PDF)</a></p>
+            </details>
+            <details class="meeting">
+                <summary><span class="meeting-date">October 14, 2026 &bull; Regular meeting</span> Google agreement approved 3-2; council states no moratorium exists</summary>
+                <ul>
+                    <li>The memorandum of understanding with Google passed 3-2. <strong>Yes:</strong> Burkhart, Clayton, Smith-Hansen. <strong>No:</strong> Monk, Skidmore.</li>
+                    <li>Under the agreement, Google pays for independent advisors the council hires, up to $150,000. Those payments stop if the city adopts a moratorium.</li>
+                    <li>Resolution 2026-21, stating that no data center moratorium is in place, passed by the same 3-2 split.</li>
+                    <li>Google gave the council a list of studies planned for the 900 acres and said it will not use Dakota Aquifer water for cooling.</li>
+                    <li>Mayor Kevin Nelson said the agreement does not approve a data center. The council would still have to rezone the land from agricultural to industrial.</li>
+                </ul>
+                <p class="meeting-sources">Sources: <a href="https://salixiowa.com/documents/500/October_2026_Meeting_Minutes___Agenda.pdf" target="_blank" rel="noopener noreferrer">Agenda and minutes (PDF)</a> &bull; <a href="https://www.ktiv.com/2026/10/15/salix-city-council-approves-google-data-center-study-agreement-3-2-vote/" target="_blank" rel="noopener noreferrer">KTIV on the agreement</a> &bull; <a href="https://www.ktiv.com/2026/10/15/salix-council-clarifies-no-data-center-moratorium-place-approves-mou-with-google/" target="_blank" rel="noopener noreferrer">KTIV on the moratorium vote</a></p>
+            </details>
+            <details class="meeting">
+                <summary><span class="meeting-date">September 30, 2026 &bull; Special meeting</span> Questions on the draft Google agreement</summary>
+                <ul>
+                    <li>The council questioned its attorney and Google about the draft memorandum of understanding. This was discussion only, with no vote on the agreement.</li>
+                    <li>Resolution 2026-20, setting rules for public forum at council meetings, passed 5-0.</li>
+                </ul>
+                <p class="meeting-sources">Sources: <a href="https://salixiowa.com/documents/500/September_30th_Special_Meeting_Agenda___Minutes.pdf" target="_blank" rel="noopener noreferrer">Agenda and minutes (PDF)</a></p>
+            </details>
+            <details class="meeting">
+                <summary><span class="meeting-date">September 9, 2026 &bull; Regular meeting</span> Google agreement tabled; work starts on a data center ordinance</summary>
+                <ul>
+                    <li>The council agreed to table the memorandum of understanding with Google until October.</li>
+                    <li>Members began planning a data center ordinance. The clerk will gather requested items, the regional planning agency SIMPCO will prepare a draft, and the council will then take public input.</li>
+                    <li>Resolution 2026-18, setting rules of decorum for council meetings, passed 5-0. Three people were asked to leave under the new rules.</li>
+                    <li>The disputed July 8 minutes were approved as published, 3-2. <strong>Yes:</strong> Burkhart, Clayton, Smith-Hansen. <strong>No:</strong> Monk, Skidmore.</li>
+                    <li>Eleven people spoke during public forum.</li>
+                </ul>
+                <p class="meeting-sources">Sources: <a href="https://salixiowa.com/documents/500/September_2026_Meeting_Agenda___Minutes.pdf" target="_blank" rel="noopener noreferrer">Agenda and minutes (PDF)</a> &bull; <a href="https://www.dakotanewsnow.com/2026/09/10/salix-ia-city-leaders-discuss-data-center-ordinance-future-conversations-with-google/" target="_blank" rel="noopener noreferrer">KTIV, via Dakota News Now</a></p>
+            </details>
+            <details class="meeting">
+                <summary><span class="meeting-date">August 20, 2026 &bull; Regular meeting</span> One-year moratorium fails 2-3</summary>
+                <ul>
+                    <li>Resolution 2026-16, the one-year data center moratorium, failed. <strong>Yes:</strong> Monk, Skidmore. <strong>No:</strong> Burkhart, Clayton, Smith-Hansen.</li>
+                    <li>An attorney for the city said he understood the July vote to have been on preparing a moratorium, not adopting one.</li>
+                    <li>Council Member Denise Burkhart said that without talks with Google, the council would lack the information it needs to write an ordinance.</li>
+                    <li>Google and MidAmerican Energy both said they want to keep talking with the city and residents.</li>
+                </ul>
+                <p class="meeting-sources">Sources: <a href="https://salixiowa.com/documents/500/August_2026_Meeting_Agenda___Minutes.pdf" target="_blank" rel="noopener noreferrer">Agenda and minutes (PDF)</a></p>
+            </details>
+            <!-- MEETINGS:END -->
         </div>
 
         <hr>
@@ -203,127 +467,7 @@
 
     </main>
 
+    <script src="assets/news.js"></script>
     <script src="assets/components.js"></script>
-    
-    <!-- Strict Dynamic Bing News RSS (/get JSON wrapper, Newest First, Capped at 4) -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const newsContainer = document.getElementById('live-news-feed');
-            const loadingText = document.getElementById('news-loading');
-            const searchInput = document.getElementById('news-search');
-            const searchBtn = document.getElementById('search-btn');
-
-            function renderCards(articles) {
-                newsContainer.innerHTML = '';
-                articles.slice(0, 4).forEach(article => {
-                    const dateStr = article.pubDate.toLocaleDateString('en-US', {
-                        month: 'short', day: 'numeric', year: 'numeric'
-                    });
-
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.style.borderTop = '4px solid var(--accent)';
-                    card.innerHTML = `
-                        <span class="news-date">${dateStr} &bull; ${article.source}</span>
-                        <h3 style="margin-top: 0; font-size: 1.15rem; line-height: 1.4;">${article.title}</h3>
-                        <a href="${article.link}" target="_blank" rel="noopener noreferrer" class="news-link" aria-label="Read full article: ${article.title.replace(/"/g, '&quot;')}">Read Full Article &rarr;</a>
-                    `;
-                    newsContainer.appendChild(card);
-                });
-            }
-
-            async function fetchLiveNews(filterTerm = '') {
-                newsContainer.innerHTML = '';
-                loadingText.style.display = 'block';
-                loadingText.textContent = 'Fetching the latest coverage from Bing News...';
-                newsContainer.appendChild(loadingText);
-
-                // Build clean search query
-                let query = 'Salix Iowa data center';
-                const term = filterTerm.trim();
-                if (term !== '') {
-                    query += ` ${term}`;
-                }
-
-                const bingWebUrl = `https://www.bing.com/news/search?q=${encodeURIComponent(query)}`;
-                const bingRssUrl = `${bingWebUrl}&format=rss`;
-                
-                // Use /get endpoint to safely wrap the XML payload into JSON and avoid 500 drops
-                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(bingRssUrl)}&_t=${Date.now()}`;
-
-                try {
-                    const res = await fetch(proxyUrl, { cache: "no-store" });
-                    if (!res.ok) throw new Error('Proxy network error');
-                    
-                    const data = await res.json();
-                    const xmlString = data.contents;
-                    if (!xmlString) throw new Error('Empty payload returned from proxy');
-
-                    const parser = new DOMParser();
-                    const xmlDoc = parser.parseFromString(xmlString, 'text/xml');
-                    
-                    // Guard against XML parser error documents
-                    if (xmlDoc.getElementsByTagName('parsererror').length > 0) throw new Error('XML parsing failed');
-
-                    const items = xmlDoc.getElementsByTagName('item');
-                    let articles = Array.from(items).map(item => ({
-                        title: item.getElementsByTagName('title')[0]?.textContent || 'Untitled Article',
-                        link: item.getElementsByTagName('link')[0]?.textContent || '#',
-                        pubDate: new Date(item.getElementsByTagName('pubDate')[0]?.textContent || 0),
-                        source: 'Bing News'
-                    })).filter(art => art.pubDate.getTime() > 0);
-
-                    // Sort newest first
-                    articles.sort((a, b) => b.pubDate - a.pubDate);
-
-                    // De-duplicate articles by normalized title
-                    const uniqueArticles = [];
-                    const seenTitles = new Set();
-                    for (const art of articles) {
-                        const normalized = art.title.trim().toLowerCase();
-                        if (!seenTitles.has(normalized)) {
-                            seenTitles.add(normalized);
-                            uniqueArticles.push(art);
-                        }
-                    }
-
-                    if (uniqueArticles.length > 0) {
-                        renderCards(uniqueArticles);
-                    } else {
-                        // Dynamic Empty State: Provide direct clickable live link
-                        newsContainer.innerHTML = `
-                            <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px;">
-                                <p class="loading-text" style="margin-bottom: 0.75rem;">No live articles found matching "<strong>${filterTerm}</strong>".</p>
-                                <a href="${bingWebUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600; text-decoration: underline;">Open live Bing News search directly &rarr;</a>
-                            </div>
-                        `;
-                    }
-
-                } catch (err) {
-                    console.error('Bing fetch error:', err);
-                    // Network / Proxy Failure State: Direct clickable link to Bing
-                    newsContainer.innerHTML = `
-                        <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1rem; background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px;">
-                            <p class="loading-text" style="margin-bottom: 0.75rem;">Live news preview is temporarily unreachable.</p>
-                            <a href="${bingWebUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600; text-decoration: underline;">View live Salix data center coverage on Bing News &rarr;</a>
-                        </div>
-                    `;
-                }
-            }
-
-            // Initial fetch
-            fetchLiveNews();
-
-            // Button trigger
-            searchBtn.addEventListener('click', () => fetchLiveNews(searchInput.value));
-
-            // Enter key trigger
-            searchInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') {
-                    fetchLiveNews(searchInput.value);
-                }
-            });
-        });
-    </script>
 </body>
 </html>

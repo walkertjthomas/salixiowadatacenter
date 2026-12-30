@@ -1,8 +1,18 @@
 class SiteNav extends HTMLElement {
     connectedCallback() {
+        // The home page scrolls to its sections; a page opened on its own links to the others.
+        const file = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+        const isHome = file === 'index';
+        const link = (id, label) => {
+            const page = id === 'home' ? 'index' : id;
+            const href = isHome ? `#${id}` : `${page}.html`;
+            const active = isHome ? id === 'home' : id === file;
+            return `<li><a href="${href}"${active ? ' class="active"' : ''}>${label}</a></li>`;
+        };
+
         this.innerHTML = `
             <nav class="top-nav" aria-label="Main Navigation">
-                <a href="#home" class="nav-brand" style="text-decoration: none;">
+                <a href="${isHome ? '#home' : 'index.html'}" class="nav-brand" style="text-decoration: none;">
                     Protect Salix <span class="nav-heart" aria-hidden="true">❤️</span>
                 </a>
                 
@@ -16,10 +26,10 @@ class SiteNav extends HTMLElement {
                 </button>
 
                 <ul class="nav-links" id="nav-menu">
-                    <li><a href="#home" class="active">Home</a></li>
-                    <li><a href="#information">Information</a></li>
-                    <li><a href="#news">News</a></li>
-                    <li><a href="#community">Community</a></li>
+                    ${link('home', 'Home')}
+                    ${link('information', 'Information')}
+                    ${link('news', 'News')}
+                    ${link('community', 'Community')}
                 </ul>
             </nav>
         `;
