@@ -10,6 +10,9 @@ class SiteNav extends HTMLElement {
             return `<li><a href="${href}"${active ? ' class="active"' : ''}>${label}</a></li>`;
         };
 
+        // Pages too long to repeat on the home page
+        const page = (id, label) => `<li><a href="${id}.html"${id === file ? ' class="active"' : ''}>${label}</a></li>`;
+
         this.innerHTML = `
             <nav class="top-nav" aria-label="Main Navigation">
                 <a href="${isHome ? '#home' : 'index.html'}" class="nav-brand" style="text-decoration: none;">
@@ -27,11 +30,12 @@ class SiteNav extends HTMLElement {
 
                 <ul class="nav-links" id="nav-menu">
                     ${link('home', 'Home')}
-                    ${link('information', 'Information')}
-                    <li><a href="water.html"${file === 'water' ? ' class="active"' : ''}>Water</a></li>
-                    <li><a href="annexation.html"${file === 'annexation' ? ' class="active"' : ''}>Annexation</a></li>
-                    <li><a href="promises.html"${file === 'promises' ? ' class="active"' : ''}>Promises</a></li>
                     ${link('news', 'News')}
+                    ${link('photos', 'Photos')}
+                    ${page('water', 'Water')}
+                    ${page('annexation', 'Annexation')}
+                    ${page('promises', 'Promises')}
+                    ${link('information', 'Information')}
                     ${link('community', 'Community')}
                 </ul>
             </nav>

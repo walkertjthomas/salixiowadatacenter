@@ -234,8 +234,7 @@ class Drafting(unittest.TestCase):
         self.assertIn("Judge finds no moratorium (Test News)", self.page())
         self.assertIn(status["text"], self.page("index.html"))
         body = self.body.read_text("utf-8")
-        self.assertIn("Nothing is published until you merge", body)
-        self.assertIn("A second model (second) then tried to disprove each item", body)
+        self.assertIn("Written by first. Checked by second.", body)
         self.assertTrue(self.saved()["articles"][0]["reviewed"])
         self.assertEqual(self.calls[0][2], "Bearer test-key")
         self.calls.clear()
@@ -285,12 +284,21 @@ class Drafting(unittest.TestCase):
         checker = next(c[1]["model"] for c in self.calls if c[0] == "/chat" and "<claim " in c[1]["messages"][1]["content"])
         self.assertEqual(checker, "second")  # never the model that wrote the draft
 
-    def test_owner_is_warned_when_the_second_check_cannot_run(self):
+    def test_nothing_is_published_when_the_second_check_cannot_run(self):
+        before = self.page(), self.store.read_text("utf-8")
         self.replies["timeline"] = [(200, {"entries": [entry()], "status": None})]
         self.replies["check"] = [(200, "no"), (200, {"checks": []})]
+        with self.assertRaisesRegex(update.UpdateError, "nothing new was published"):
+            update.draft(self.body)
+        self.assertEqual((self.page(), self.store.read_text("utf-8")), before)  # so it is tried again next time
+
+    def test_numbers_missing_from_the_source_are_not_published(self):
+        wrong = entry(headline="Judge rules in case", summary="A judge ruled 14 to 2 that there is no moratorium.")
+        self.replies["timeline"] = [(200, {"entries": [wrong, entry()], "status": None})]
         update.draft(self.body)
+        self.assertNotIn("14 to 2", self.page())
         self.assertIn("Judge finds no moratorium", self.page())
-        self.assertIn("The second check could not run", self.body.read_text("utf-8"))
+        self.assertIn("Not in the source: 14, 2", self.body.read_text("utf-8"))
 
     def test_promises_are_added_and_updated(self):
         quote = ["The petition was dismissed"]
@@ -312,21 +320,25 @@ class Drafting(unittest.TestCase):
             with self.assertRaises(ValueError):
                 update.parse_promises(json.dumps({"new": [], "updates": [{**good, **change}]}), [ARTICLE], [TEXT], tracked)
 
-    def test_changes_to_googles_site_are_reported_once(self):
+    def test_removed_promises_are_published_after_two_days(self):
         wording = {p["phrase"] + " is part of our plan" for p in update.load_promises() if p.get("phrase")}
         wording |= {f"Our community sentence number {i} is here" for i in range(12)}
-        with mock.patch.object(update, "site_sentences", lambda: set(wording)):
-            update.watch(self.body)
-            self.assertFalse(self.body.exists())  # the first look only records the wording
-            wording = {w for w in wording if "Dakota" not in w} | {"We may use the alluvial aquifer for cooling"}
-            update.watch(self.body)
-            report = self.body.read_text("utf-8")
-            self.assertIn("Promises no longer worded the same way", report)
-            self.assertIn("Dakota Aquifer", report)
-            self.assertIn("We may use the alluvial aquifer", report)
-            self.body.unlink()
-            update.watch(self.body)
-            self.assertFalse(self.body.exists())
+
+        def look(day):
+            with mock.patch.object(update, "site_sentences", lambda: set(wording)), \
+                    mock.patch.object(update, "today", lambda: date(2027, 1, day)):
+                self.body.unlink(missing_ok=True)
+                update.watch(self.body)
+                return self.body.read_text("utf-8") if self.body.exists() else ""
+
+        self.assertEqual(look(1), "")  # the first look only records the wording
+        wording = {w for w in wording if "Dakota" not in w} | {"We may use the alluvial aquifer for cooling"}
+        self.assertIn("We may use the alluvial aquifer", look(2))
+        self.assertNotIn("no longer appears", self.page("promises.html"))
+        self.assertIn("Dakota Aquifer", look(3))
+        self.assertEqual(self.page("promises.html").count("no longer appears"), 1)
+        self.assertEqual(look(4), "")
+        self.assertEqual(self.page("promises.html").count("no longer appears"), 1)
 
 
 class Site(unittest.TestCase):

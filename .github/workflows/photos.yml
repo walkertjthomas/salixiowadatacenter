@@ -1,0 +1,34 @@
+name: Find local photos
+
+on:
+  schedule:
+    - cron: "47 14 * * 1" # Mondays, 8:47 AM Central, 9:47 AM in summer
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+permissions: {}
+
+concurrency:
+  group: update-main # never at the same time as the daily job
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Install the image reader that spots near-duplicates
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
+      - name: Search, rate and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 tools/photos.py find
+          bash tools/publish.sh "Update the photo gallery" data/photos.json photos.html

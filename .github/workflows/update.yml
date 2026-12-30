@@ -21,7 +21,6 @@ jobs:
       contents: write
       issues: write
       pages: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,7 +28,7 @@ jobs:
       - name: Install the PDF reader for council minutes
         continue-on-error: true # headlines still publish without it
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-      - name: Update headlines and draft changes
+      - name: Update the site
         env:
           GH_TOKEN: ${{ github.token }}
           OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}

@@ -2,39 +2,47 @@
 
 The Protect Salix website, published with GitHub Pages from the `main` branch.
 
-## What updates itself
+## It updates itself
 
-A job runs every morning (`.github/workflows/update.yml`). It is free: GitHub does not charge public repositories for it.
+Two jobs find, check and publish everything. Nobody has to approve anything. Both are free: GitHub does not charge public repositories for them, and Ollama uses the owner's subscription.
 
-| Part of the site | What happens |
+| Every day | How it works |
 |---|---|
-| Headlines on the News page | Published automatically from local news feeds. No AI. |
-| Timeline, council meetings, promises, "Current Phase" on the home page | Ollama drafts changes from new articles and the city's posted minutes. A second model tries to disprove each one. They wait in a pull request until you merge it. |
-| Google's Salix website | Checked for changed wording. You get an issue when something is added, removed or reworded. |
-| Site health | If the site is down, or its security certificate is about to expire, an issue is opened. |
+| Headlines | Copied from local news feeds. No AI. |
+| Timeline, council meetings, promises, "Current Phase" on the home page | Written by Ollama from new articles and the city's posted minutes. |
+| Google's Salix website | Checked for changed wording. If a tracked promise disappears for two days, the Promise Tracker says so. An issue is opened as a heads-up. |
+| Site health | If the site is down or its certificate is about to expire, an issue is opened. |
 
-If Ollama is unavailable, headlines and the site check keep working and only the drafts stop.
+| Every Monday | How it works |
+|---|---|
+| Photo gallery | Searches the Library of Congress, Wikimedia Commons, Openverse and local news pages. Keeps links to the 100 best, with no copies saved. |
 
-## Approving a draft
+## What stops mistakes
 
-Open **Pull requests** and read the draft. Each claim shows the source passage behind it.
+An item Ollama writes is published only if all of these are true. Otherwise it is left out.
 
-- **Merge pull request** publishes it.
-- **Close pull request** rejects it for good.
-- To change the wording first, open **Files changed**, then the **...** menu, then **Edit file**.
+1. Its evidence is found word for word in the source.
+2. Every number in it appears in the source.
+3. A second, different model tries to disprove it and cannot.
 
-New drafts wait until you have answered the current one.
+If the second model cannot be reached, nothing is published and the same stories are tried again the next day.
+
+A photo needs 75 out of 100 from two models, and local ones score higher. It must be in the public domain or openly licensed. Good photos on other public pages are linked to, not shown.
+
+## Undoing something
+
+Every automatic change is its own commit. On GitHub, open **Commits**, find the one named *Update timeline, meetings and promises* or *Update the photo gallery*, and revert it. To see what was published or left out and why, open **Actions** and choose the run.
+
+To pause everything, open **Actions**, choose the job, then the **...** menu, then **Disable workflow**.
 
 ## Settings
 
 - The `OLLAMA_API_KEY` secret is under Settings > Secrets and variables > Actions.
-- Settings > Actions > General > **Allow GitHub Actions to create and approve pull requests** should be on. If it is off, drafts arrive as an issue with a link instead.
-- News sources, search terms and the Ollama models are at the top of `tools/update.py`.
-- To change a promise by hand, edit `data/promises.json`, then run `python tools/update.py promises`.
-- To run the job now: Actions > Keep the site current > Run workflow.
+- News sources, search terms and models are at the top of `tools/update.py`. Photo settings are at the top of `tools/photos.py`.
+- To run a job now: Actions > choose the job > Run workflow.
 
 ## Editing by hand
 
-Edit any page as usual, but keep the `<!-- NAME:START -->` and `<!-- NAME:END -->` comments. Text between the `HEADLINES` markers is replaced by the job.
+Edit any page as usual, but keep the `<!-- NAME:START -->` and `<!-- NAME:END -->` comments. Text between the `HEADLINES`, `PROMISES` and `PHOTOS` markers is replaced by the jobs. To change a promise, edit `data/promises.json`, then run `python tools/update.py promises`. To remove a photo, delete it from `photos` in `data/photos.json` but leave it in `seen`.
 
-To test changes to the updater: `python -m unittest discover -s tools`
+To test changes: `python -m unittest discover -s tools`

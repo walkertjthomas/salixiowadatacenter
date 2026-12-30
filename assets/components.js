@@ -1,4 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // 0. Footer shown on every page
+    const footer = document.createElement('footer');
+    footer.className = 'site-footer';
+    footer.textContent = "This is a news and opinion page. Linked sources belong to their owners, and their views are their own, not necessarily this site's.";
+    document.body.appendChild(footer);
+
     // 1. Inject the floating controls into the DOM
     const controls = document.createElement('div');
     controls.className = 'floating-controls';
