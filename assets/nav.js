@@ -30,6 +30,7 @@ class SiteNav extends HTMLElement {
                     ${link('information', 'Information')}
                     <li><a href="water.html"${file === 'water' ? ' class="active"' : ''}>Water</a></li>
                     <li><a href="annexation.html"${file === 'annexation' ? ' class="active"' : ''}>Annexation</a></li>
+                    <li><a href="promises.html"${file === 'promises' ? ' class="active"' : ''}>Promises</a></li>
                     ${link('news', 'News')}
                     ${link('community', 'Community')}
                 </ul>

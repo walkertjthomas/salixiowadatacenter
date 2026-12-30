@@ -563,3 +563,10 @@ body.dark-mode { --dc: #338ced; --salix: #e76624; }
     .pair { grid-template-columns: 1fr; }
     .figure { padding: 1.1rem; }
 }
+
+/* Keep the menu on one line on tablet-width screens */
+.nav-brand { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 1000px) {
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.95rem; }
+}

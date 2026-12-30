@@ -4,6 +4,7 @@
 """
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -91,7 +92,7 @@ class Checks(unittest.TestCase):
 
     def test_invented_evidence_is_dropped(self):
         entries, _, dropped = self.parse(entry(evidence=["The mayor resigned over the ruling."]))
-        self.assertEqual((entries, dropped), ([], ["Judge finds no moratorium"]))
+        self.assertEqual((entries, dropped), ([], ["Judge finds no moratorium (No matching passage in the source.)"]))
 
     def test_curly_quotes_still_match(self):
         self.assertTrue(self.parse(entry(evidence=['dismissed on a "technical" point']))[0])
@@ -161,13 +162,28 @@ class Drafting(unittest.TestCase):
     def setUp(self):
         self.folder = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.folder)
-        for name in ("news.html", "index.html"):
+        for name in ("news.html", "index.html", "promises.html"):
             shutil.copy(REPO / name, self.folder)
         (self.folder / "data").mkdir()
+        shutil.copy(REPO / "data" / "promises.json", self.folder / "data")
         self.store = self.folder / "data" / "headlines.json"
         self.store.write_text(json.dumps({"updated": "2026-12-10", "minutes": [], "articles": [dict(ARTICLE)]}), "utf-8")
-        self.replies, self.calls = [], []
+        # Queued (status, reply) pairs for each kind of request. With nothing queued, the stand-in
+        # drafts nothing new and passes every claim it is asked to check.
+        self.replies = {"timeline": [], "meetings": [], "promises": [], "check": []}
+        self.calls = []
+        kinds = {update.RULES: "timeline", update.MEETING_RULES: "meetings",
+                 update.PROMISE_RULES: "promises", update.CHECK_RULES: "check"}
         test = self
+
+        def answer(body):
+            kind = kinds[body["messages"][0]["content"]]
+            if test.replies[kind]:
+                return test.replies[kind].pop(0)
+            count = len(re.findall(r"<claim ", body["messages"][1]["content"]))
+            return 200, {"timeline": {"entries": [], "status": None}, "meetings": {"meetings": []},
+                         "promises": {"new": [], "updates": []},
+                         "check": {"checks": [{"claim": i + 1, "passes": True} for i in range(count)]}}[kind]
 
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
@@ -176,7 +192,7 @@ class Drafting(unittest.TestCase):
                 if self.path == "/web_fetch":
                     status, reply = 200, {"content": TEXT}
                 else:
-                    status, content = test.replies.pop(0)
+                    status, content = answer(body)
                     reply = {"message": {"content": content if isinstance(content, str) else json.dumps(content)}}
                 self.send_response(status)
                 self.end_headers()
@@ -213,11 +229,13 @@ class Drafting(unittest.TestCase):
     def test_draft_updates_pages_and_describes_them(self):
         status = {"article": 1, "text": "A judge ruled that Salix has no moratorium in place.",
                   "evidence": ["The petition was dismissed"]}
-        self.replies = [(200, {"entries": [entry()], "status": status})]
+        self.replies["timeline"] = [(200, {"entries": [entry()], "status": status})]
         update.draft(self.body)
         self.assertIn("Judge finds no moratorium (Test News)", self.page())
         self.assertIn(status["text"], self.page("index.html"))
-        self.assertIn("Nothing is published until you merge", self.body.read_text("utf-8"))
+        body = self.body.read_text("utf-8")
+        self.assertIn("Nothing is published until you merge", body)
+        self.assertIn("A second model (second) then tried to disprove each item", body)
         self.assertTrue(self.saved()["articles"][0]["reviewed"])
         self.assertEqual(self.calls[0][2], "Bearer test-key")
         self.calls.clear()
@@ -226,21 +244,21 @@ class Drafting(unittest.TestCase):
 
     def test_dry_run_changes_nothing(self):
         before = self.page(), self.store.read_text("utf-8")
-        self.replies = [(200, {"entries": [entry()], "status": None})]
+        self.replies["timeline"] = [(200, {"entries": [entry()], "status": None})]
         update.draft(self.body, dry_run=True)
         self.assertEqual((self.page(), self.store.read_text("utf-8")), before)
         self.assertTrue(self.body.exists())
 
     def test_bad_reply_is_retried_then_next_model_is_used(self):
         good = {"entries": [], "status": None}
-        self.replies = [(200, "Sorry, no JSON"), (200, "Still none"), (404, ""), (200, good)]
+        self.replies["timeline"] = [(200, "Sorry, no JSON"), (200, "Still none"), (404, ""), (200, good)]
         with mock.patch.object(update, "OLLAMA_MODELS", ["first", "retired", "third"]):
             update.draft(self.body)
-        self.assertEqual([c[1]["model"] for c in self.calls if c[0] == "/chat"], ["first", "first", "retired", "third"])
+        self.assertEqual([c[1]["model"] for c in self.calls if c[0] == "/chat"][:4], ["first", "first", "retired", "third"])
         self.assertFalse(self.body.exists())
 
     def test_rejected_key_is_explained_and_nothing_is_lost(self):
-        self.replies = [(401, "")]
+        self.replies["timeline"] = [(401, "")]
         with self.assertRaisesRegex(update.UpdateError, "rejected the API key"):
             update.draft(self.body)
         self.assertNotIn("reviewed", self.saved()["articles"][0])
@@ -251,10 +269,72 @@ class Drafting(unittest.TestCase):
         update.draft(self.body)
         self.assertEqual(self.saved()["minutes"], [])
         self.minutes = MINUTES
-        self.replies = [(200, {"meetings": [meeting()]})]
+        self.replies["meetings"] = [(200, {"meetings": [meeting()]})]
         update.draft(self.body)
         self.assertEqual(self.saved()["minutes"], self.posted)
         self.assertIn("A motion to table the annexation failed.", self.page())
+
+    def test_second_model_can_reject_a_draft(self):
+        self.replies["timeline"] = [(200, {"entries": [entry(), entry(headline="Another ruling today")], "status": None})]
+        self.replies["check"] = [(200, {"checks": [{"claim": 1, "passes": False, "problem": "The date is wrong"},
+                                                   {"claim": 2, "passes": True}]})]
+        update.draft(self.body)
+        self.assertNotIn("Judge finds no moratorium", self.page())
+        self.assertIn("Another ruling today", self.page())
+        self.assertIn("The date is wrong", self.body.read_text("utf-8"))
+        checker = next(c[1]["model"] for c in self.calls if c[0] == "/chat" and "<claim " in c[1]["messages"][1]["content"])
+        self.assertEqual(checker, "second")  # never the model that wrote the draft
+
+    def test_owner_is_warned_when_the_second_check_cannot_run(self):
+        self.replies["timeline"] = [(200, {"entries": [entry()], "status": None})]
+        self.replies["check"] = [(200, "no"), (200, {"checks": []})]
+        update.draft(self.body)
+        self.assertIn("Judge finds no moratorium", self.page())
+        self.assertIn("The second check could not run", self.body.read_text("utf-8"))
+
+    def test_promises_are_added_and_updated(self):
+        quote = ["The petition was dismissed"]
+        self.replies["promises"] = [(200, {
+            "new": [{"article": 1, "who": "Google", "text": "Publish monthly water reports for the site.", "evidence": quote}],
+            "updates": [{"promise": 4, "article": 1, "status": "Kept", "text": "Google signed a binding agreement.",
+                         "evidence": quote}]})]
+        before = json.loads((self.folder / "data" / "promises.json").read_text("utf-8"))
+        update.draft(self.body)
+        after = json.loads((self.folder / "data" / "promises.json").read_text("utf-8"))
+        self.assertEqual((len(after), after[3]["status"], after[-1]["status"]), (len(before) + 1, "Kept", "Waiting"))
+        self.assertIn("Google signed a binding agreement.", self.page("promises.html"))
+        self.assertIn(before[3]["text"], self.body.read_text("utf-8"))
+
+    def test_bad_promise_replies_are_refused(self):
+        tracked = update.load_promises()
+        good = {"promise": 1, "article": 1, "status": "Kept", "text": "Something that happened.", "evidence": []}
+        for change in ({"promise": 99}, {"promise": True}, {"status": "Broken"}, {"article": 9}):
+            with self.assertRaises(ValueError):
+                update.parse_promises(json.dumps({"new": [], "updates": [{**good, **change}]}), [ARTICLE], [TEXT], tracked)
+
+    def test_changes_to_googles_site_are_reported_once(self):
+        wording = {p["phrase"] + " is part of our plan" for p in update.load_promises() if p.get("phrase")}
+        wording |= {f"Our community sentence number {i} is here" for i in range(12)}
+        with mock.patch.object(update, "site_sentences", lambda: set(wording)):
+            update.watch(self.body)
+            self.assertFalse(self.body.exists())  # the first look only records the wording
+            wording = {w for w in wording if "Dakota" not in w} | {"We may use the alluvial aquifer for cooling"}
+            update.watch(self.body)
+            report = self.body.read_text("utf-8")
+            self.assertIn("Promises no longer worded the same way", report)
+            self.assertIn("Dakota Aquifer", report)
+            self.assertIn("We may use the alluvial aquifer", report)
+            self.body.unlink()
+            update.watch(self.body)
+            self.assertFalse(self.body.exists())
+
+
+class Site(unittest.TestCase):
+    def test_promise_page_matches_its_data(self):
+        page = (REPO / "promises.html").read_text("utf-8")
+        promises = json.loads((REPO / "data" / "promises.json").read_text("utf-8"))
+        self.assertEqual(page.count('class="card promise"'), len(promises))
+        self.assertLessEqual({p["status"] for p in promises}, set(update.STATUSES))
 
 
 if __name__ == "__main__":

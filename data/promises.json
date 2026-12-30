@@ -1,0 +1,148 @@
+[
+  {
+    "who": "Google",
+    "date": "2026-12-30",
+    "said": "on its Salix website (the day we checked)",
+    "text": "There will be no surprises for the community.",
+    "status": "Missed",
+    "source": "Google's Salix website",
+    "url": "https://www.salix-data-center.com/",
+    "phrase": "No Surprises",
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "text": "Google's Trent Fellers told the council the company \"clearly missed the mark\" on this promise in November, when a subcontractor put up 16 traffic counters without notice or permits.",
+        "source": "KTIV",
+        "url": "https://www.ktiv.com/2026/12/10/salix-city-council-gets-update-google-possible-data-center/"
+      }
+    ]
+  },
+  {
+    "who": "Google",
+    "date": "2026-10-14",
+    "said": "to the Salix City Council",
+    "text": "Share all six site studies publicly, with monthly updates.",
+    "status": "Under way",
+    "source": "KTIV",
+    "url": "https://www.ktiv.com/2026/10/15/salix-city-council-approves-google-data-center-study-agreement-3-2-vote/",
+    "updates": [
+      {
+        "date": "2026-12-09",
+        "text": "Google presented three of the studies, on contamination, wetlands and protected species.",
+        "source": "KTIV",
+        "url": "https://www.ktiv.com/2026/12/10/salix-city-council-gets-update-google-possible-data-center/"
+      },
+      {
+        "date": "2026-12-30",
+        "text": "The presentation and those three studies are posted on its website.",
+        "source": "Google's Salix website",
+        "url": "https://www.salix-data-center.com/environmental-studies"
+      }
+    ]
+  },
+  {
+    "who": "Google",
+    "date": "2026-10-14",
+    "said": "in its agreement with the city",
+    "text": "Pay for independent advisors the city hires, up to $150,000. Payments stop if the city adopts a moratorium.",
+    "status": "Under way",
+    "source": "KTIV",
+    "url": "https://www.ktiv.com/2026/10/15/salix-council-clarifies-no-data-center-moratorium-place-approves-mou-with-google/",
+    "updates": [
+      {
+        "date": "2026-11-12",
+        "text": "The council approved data center bills to be paid or reimbursed by Google.",
+        "source": "City minutes (PDF)",
+        "url": "https://salixiowa.com/documents/500/November_2026_Meeting_Agenda___Minutes.pdf"
+      }
+    ]
+  },
+  {
+    "who": "Google",
+    "date": "2026-12-30",
+    "said": "on its Salix website (the day we checked)",
+    "text": "Not use the Dakota Aquifer for data center cooling.",
+    "status": "Waiting",
+    "source": "Google's Salix website",
+    "url": "https://www.salix-data-center.com/",
+    "phrase": "will not source water from the Dakota Aquifer",
+    "updates": [
+      {
+        "date": "2026-12-30",
+        "text": "State records show Salix's own active wells draw from a different, shallower aquifer, which this promise does not mention.",
+        "source": "The Water Question",
+        "url": "water.html"
+      }
+    ]
+  },
+  {
+    "who": "Google",
+    "date": "2026-12-30",
+    "said": "on its Salix website (the day we checked)",
+    "text": "Pay 100% of its local real estate property taxes.",
+    "status": "Waiting",
+    "source": "Google's Salix website",
+    "url": "https://www.salix-data-center.com/",
+    "phrase": "100% of its local real estate property taxes",
+    "updates": []
+  },
+  {
+    "who": "Google",
+    "date": "2026-12-30",
+    "said": "on its Salix website (the day we checked)",
+    "text": "Test backup generators only during the day.",
+    "status": "Waiting",
+    "source": "Google's Salix website",
+    "url": "https://www.salix-data-center.com/",
+    "phrase": "generator testing will be restricted to daytime hours",
+    "updates": []
+  },
+  {
+    "who": "Google",
+    "date": "2026-12-30",
+    "said": "on its Salix website (the day we checked)",
+    "text": "Replenish more freshwater than it uses across its sites by 2030.",
+    "status": "Waiting",
+    "source": "Google's Salix website",
+    "url": "https://www.salix-data-center.com/",
+    "phrase": "replenish more freshwater than we consume",
+    "updates": []
+  },
+  {
+    "who": "MidAmerican Energy",
+    "date": "2026-08-03",
+    "said": "in a letter to the city council",
+    "text": "Existing customers will not pay for infrastructure built for a data center.",
+    "status": "Waiting",
+    "source": "MidAmerican's letter (PDF)",
+    "url": "https://www.midamericanenergy.com/media/pdf/salixletter.pdf",
+    "updates": [
+      {
+        "date": "2026-12-11",
+        "text": "MidAmerican has asked the Iowa Utilities Commission to approve rules that would charge large users for those costs. The commission has not decided.",
+        "source": "KSCJ 1360",
+        "url": "https://kscj.com/2026/12/11/midamerican-energy-seeks-approval-to-charge-data-centers-for-infrastructure-costs/"
+      }
+    ]
+  },
+  {
+    "who": "MidAmerican Energy",
+    "date": "2026-08-03",
+    "said": "in a letter to the city council",
+    "text": "No rezoning request until there is a specific development plan for the public to review.",
+    "status": "Waiting",
+    "source": "MidAmerican's letter (PDF)",
+    "url": "https://www.midamericanenergy.com/media/pdf/salixletter.pdf",
+    "updates": []
+  },
+  {
+    "who": "City of Salix",
+    "date": "2026-09-09",
+    "said": "at a council meeting",
+    "text": "Gather public input on a draft data center ordinance.",
+    "status": "Waiting",
+    "source": "City minutes (PDF)",
+    "url": "https://salixiowa.com/documents/500/September_2026_Meeting_Agenda___Minutes.pdf",
+    "updates": []
+  }
+]
