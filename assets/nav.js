@@ -28,6 +28,7 @@ class SiteNav extends HTMLElement {
                 <ul class="nav-links" id="nav-menu">
                     ${link('home', 'Home')}
                     ${link('information', 'Information')}
+                    <li><a href="water.html"${file === 'water' ? ' class="active"' : ''}>Water</a></li>
                     ${link('news', 'News')}
                     ${link('community', 'Community')}
                 </ul>

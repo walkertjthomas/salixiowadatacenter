@@ -530,3 +530,36 @@ section[id] {
 .meeting li { margin-bottom: 0.6rem; line-height: 1.6; }
 .meeting-sources { font-size: 0.85rem; margin-bottom: 0; color: var(--text-muted); }
 .meetings-intro a, .meeting-sources a { color: var(--accent); font-weight: 600; }
+
+/* Long-form story pages (water.html, annexation.html) */
+body { --dc: #257de0; --salix: #f47230; }
+body.dark-mode { --dc: #338ced; --salix: #e76624; }
+.story { max-width: 800px; margin: 0 auto; }
+.story h1 { margin-bottom: 0.5rem; }
+.story h2 { margin-top: 0; }
+.story a { color: var(--accent); }
+.story sup { line-height: 0; }
+.story sup a { text-decoration: none; }
+.lede { font-size: 1.25rem; line-height: 1.6; }
+.note { font-size: 0.9rem; color: var(--text-muted); }
+.figure { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; }
+.figure h3 { margin: 0 0 0.25rem; }
+.figure .note { margin: 0 0 1.25rem; }
+.figure details { margin-top: 1rem; font-size: 0.9rem; }
+.figure summary { cursor: pointer; color: var(--text-muted); }
+.table-wrap { overflow-x: auto; }
+.figure table { border-collapse: collapse; margin-top: 0.75rem; min-width: 520px; }
+.figure th, .figure td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--border-color); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+.ask { border-left: 4px solid var(--accent); padding: 0.25rem 0 0.25rem 1.25rem; margin: 1.5rem 0; font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
+.moves { list-style: none; margin: 0; padding: 0; }
+.moves li { padding: 0 0 1rem 1rem; border-left: 2px solid var(--border-color); line-height: 1.5; }
+.moves li:last-child { padding-bottom: 0; }
+.moves strong { display: block; font-size: 0.85rem; color: var(--text-muted); }
+.sources { font-size: 0.9rem; color: var(--text-muted); padding-left: 1.5rem; }
+.sources li { margin-bottom: 0.4rem; scroll-margin-top: 100px; }
+.pair .card h3 { margin-top: 0; }
+@media (max-width: 640px) {
+    .pair { grid-template-columns: 1fr; }
+    .figure { padding: 1.1rem; }
+}
