@@ -11,7 +11,7 @@
     <meta property="og:title" content="Photos - Protect Salix">
     <meta property="og:description" content="Photos of Salix, Woodbury County and western Iowa: farms, the Missouri River and small-town life, past and present.">
     <meta property="og:site_name" content="Protect Salix">
-    <link rel="stylesheet" href="assets/main.css?v=6">
+    <link rel="stylesheet" href="assets/main.css?v=7">
     <script src="assets/nav.js"></script>
 </head>
 <body>
@@ -22,73 +22,82 @@
         <h1>What We're Protecting</h1>
         <p>Farms, the river and small-town life around Salix, past and present. Select a photo to see the original.</p>
 
+        <div id="photo-filter" class="photo-filter" hidden>
+            <div class="photo-tags" role="group" aria-label="Filter by subject"></div>
+            <div class="photo-years">
+                <div class="year-bars" aria-hidden="true"></div>
+                <input type="range" id="photo-year" min="0" value="0" step="1" aria-label="Filter by decade">
+                <p id="photo-count" aria-live="polite"></p>
+            </div>
+        </div>
+
         <div class="photos" tabindex="0" role="group" aria-label="Photo gallery">
             <!-- PHOTOS:START - refreshed weekly by tools/photos.py, edits here are overwritten -->
-            <figure class="photo">
+            <figure class="photo" data-tags="farms people" data-year="1936">
                 <a href="https://www.loc.gov/item/2017735288/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8a21000/8a21500/8a21554v.jpg" alt="A farm family of seven stands on the wooden porch of a weathered house beside a washing machine." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Family of Glen Cook, who rents his farm from a loan company, 1936<span>Russell Lee, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="people" data-year="1936">
                 <a href="https://www.loc.gov/item/2017735286/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8a21000/8a21500/8a21552v.jpg" alt="An elderly farm couple look into the distance beside a shingled house." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Closeup of Mr. and Mrs. Andrew Ostermeyer, homesteaders, Miller Township, Woodbury County, Iowa, 1936<span>Russell Lee, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms" data-year="1936">
                 <a href="https://www.loc.gov/item/2017735272/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8a21000/8a21500/8a21538v.jpg" alt="A tall wooden corncrib with an open doorway on a bare hillside." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Corncrib on Frank Moody's farm in Miller Township, Woodbury County, Iowa, 1936<span>Russell Lee, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms" data-year="1936">
                 <a href="https://www.loc.gov/item/2017735269/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8a21000/8a21500/8a21535v.jpg" alt="A long, leaning corncrib with worn boards in a muddy farmyard." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Corncrib on Theodore Eickholt farm, Miller Township, Woodbury County, Iowa, 1936<span>Russell Lee, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms" data-year="1937">
                 <a href="https://www.loc.gov/item/2017763445/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8b30000/8b30000/8b30060v.jpg" alt="A white two-story farmhouse with a porch among bare trees." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Farmhouse on the heavily mortgaged farm of Theodore F. Frank, 1937<span>Russell Lee, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="town river" data-year="2018">
                 <a href="https://commons.wikimedia.org/wiki/File:Homes_on_the_Missouri_River,_Sioux_City_(32569431788).jpg" target="_blank" rel="noopener noreferrer"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Homes_on_the_Missouri_River%2C_Sioux_City_%2832569431788%29.jpg/960px-Homes_on_the_Missouri_River%2C_Sioux_City_%2832569431788%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Homes and tall trees along the bank of a wide blue river." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Homes on the Missouri River, Sioux City, 2018<span>Tony Webster from Minneapolis, Minnesota, United States, Wikimedia Commons. CC BY 2.0.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms people" data-year="1936">
                 <a href="https://www.loc.gov/item/2017735279/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8a21000/8a21500/8a21545v.jpg" alt="Four young children in overalls stand outside a wooden farmhouse." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Children of Frank Moody, Miller Township, Woodbury County, Iowa, 1936<span>Russell Lee, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="town" data-year="2016">
                 <a href="https://www.loc.gov/item/2016630102/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39200:39284/full/pct:12.5/0/default.jpg" alt="A tall stone obelisk against a blue sky with scattered clouds." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>The Sergeant Floyd Monument, an obelisk monument on the Missouri River at Floyd's Bluff in Sioux City, Iowa, 2016<span>Carol M. Highsmith, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="town" data-year="2016">
                 <a href="https://www.loc.gov/item/2016630139/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39300:39321/full/pct:12.5/0/default.jpg" alt="A stone city hall with a tall clock tower on a downtown street." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>View of downtown Sioux City, Iowa, notably the City Hall, with its looming clock tower, 2016<span>Carol M. Highsmith, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms" data-year="1936">
                 <a href="https://www.loc.gov/item/2017735328/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8a21000/8a21500/8a21594v.jpg" alt="A patched, sagging farm building made of old boards." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Building on a tenant farm in Little Sioux township, Woodbury County, Iowa, 1936<span>Russell Lee, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="land churches" data-year="1940">
                 <a href="https://www.loc.gov/item/2017810152/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8c17000/8c17200/8c17225v.jpg" alt="A white country church with a steeple behind a small graveyard." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Country churchyard. Monona County, Iowa, 1940<span>John Vachon, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms people land" data-year="1940">
                 <a href="https://www.loc.gov/item/2017810280/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8c17000/8c17300/8c17354v.jpg" alt="A farmer on a tractor crests a hill under a sky of streaked clouds." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Listing. Western Iowa. Monona County, 1940<span>John Vachon, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms people land" data-year="1940">
                 <a href="https://www.loc.gov/item/2017810288/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8c17000/8c17300/8c17362v.jpg" alt="A farmer drives a team of horses across a field while planting corn." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Planting corn. Monona County, Iowa, 1940<span>John Vachon, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms land" data-year="1940">
                 <a href="https://www.loc.gov/item/2017810318/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8c17000/8c17300/8c17390v.jpg" alt="A small white farmhouse with a windmill above rolling hills." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Western Iowa corn farm. Monona County, Iowa, 1940<span>John Vachon, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms land" data-year="1940">
                 <a href="https://www.loc.gov/item/2017810224/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8c17000/8c17200/8c17297v.jpg" alt="Rolling farmland stretches to the horizon with a car parked on the road." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Hilly western Iowa farmland. Monona County, Iowa, 1940<span>John Vachon, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="land" data-year="1940">
                 <a href="https://www.loc.gov/item/2017810236/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8c17000/8c17300/8c17310v.jpg" alt="A dirt county road runs straight over rolling farmland." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>County road in Western Iowa corn country. Monona County, Iowa, 1940<span>John Vachon, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
-            <figure class="photo">
+            <figure class="photo" data-tags="farms" data-year="1940">
                 <a href="https://www.loc.gov/item/2017810245/" target="_blank" rel="noopener noreferrer"><img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8c17000/8c17300/8c17319v.jpg" alt="Two large barns and a silo along a dirt farm road." loading="lazy" referrerpolicy="no-referrer"></a>
                 <figcaption>Barns with church windows. Monona County, Iowa, 1940<span>John Vachon, Library of Congress. No known restrictions.</span></figcaption>
             </figure>
@@ -97,6 +106,7 @@
         <!-- ELSEWHERE:START --><!-- ELSEWHERE:END -->
     </main>
 
+    <script src="assets/photos.js"></script>
     <script src="assets/components.js"></script>
 </body>
 </html>

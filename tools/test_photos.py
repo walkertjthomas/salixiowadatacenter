@@ -22,7 +22,7 @@ def candidate(id, title="Farm, Woodbury County, Iowa", **changes):
 
 
 def rating(relevance=9, quality=9, **changes):
-    return {"relevance": relevance, "quality": quality, "shows": "A red barn in a field.",
+    return {"relevance": relevance, "quality": quality, "shows": "A red barn in a field.", "tags": ["farms"],
             "private_person": False, "unsuitable": False, **changes}
 
 
@@ -39,13 +39,13 @@ class Rules(unittest.TestCase):
             self.assertFalse(photos.OPEN_LICENSE.match(name), name)
 
     def test_bad_ratings_are_refused(self):
-        for bad in ({"relevance": 11}, {"quality": True}, {"shows": ""}, {"unsuitable": "no"}):
+        for bad in ({"relevance": 11}, {"quality": True}, {"shows": ""}, {"unsuitable": "no"}, {"tags": []}, {"tags": ["cats"]}, {"tags": "farms"}):
             with self.assertRaises(ValueError):
                 photos.parse_rating(json.dumps(rating(**bad)))
 
     def test_gallery_is_varied_and_capped(self):
         def item(i, **changes):
-            return {**candidate(str(i), title=f"Farm {i}, Woodbury County"), "score": 80, "shows": "x", "hash": f"{i * 0x0F0F0F0F0F0F0F0F % 2**64:016x}",
+            return {**candidate(str(i), title=f"Farm {i}, Woodbury County"), "score": 80, "shows": "x", "tags": ["farms"], "hash": f"{i * 0x0F0F0F0F0F0F0F0F % 2**64:016x}",
                     "credit": f"Person {i}", **changes}
         self.assertEqual(len(photos.best_of([item(i, hash="") for i in range(photos.STOCK + 9)])), photos.STOCK)
         self.assertEqual(len(photos.best_of([item(i, hash="", credit="One") for i in range(photos.SAME_CREDIT + 9)])), photos.SAME_CREDIT)
@@ -95,6 +95,7 @@ class Finding(unittest.TestCase):
         page = (self.folder / "photos.html").read_text("utf-8")
         self.assertEqual(page.count("<img "), 1)
         self.assertIn('alt="A red barn in a field."', page)
+        self.assertIn('data-tags="farms" data-year="1936"', page)
 
     def test_recognizable_people_in_recent_photos_are_left_out(self):
         self.found = [candidate("a", "Old family, Woodbury County"), candidate("b", "New family, Woodbury County", date="2020"),
@@ -136,6 +137,7 @@ class Gallery(unittest.TestCase):
         self.assertLessEqual(len(stock["photos"]), photos.STOCK)
         for item in stock["photos"]:
             self.assertTrue(item["credit"] and item["license"] and len(item["shows"]) > 10, item["title"])
+            self.assertTrue(item["tags"] and set(item["tags"]) <= set(photos.TAGS), item["title"])
             self.assertTrue(item["image"].startswith("https://") and item["page"].startswith("https://"), item["title"])
 
 
