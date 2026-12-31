@@ -253,6 +253,8 @@ def rate(item):
     item["hash"], picture = fingerprint(data), base64.b64encode(data).decode()
     model, item["score"], rating, item["usable"] = judge(item, picture, VISION_MODELS)
     item["shows"], item["tags"] = plain(rating["shows"]), [t for t in TAGS if t in rating["tags"]]
+    if re.search(r"\d{5,}", item["title"]):  # a catalog number, not a caption
+        item["title"] = item["shows"].rstrip(".")
     others = [m for m in VISION_MODELS if m.strip() != model]
     if item["usable"] and item["score"] >= AUTO_SCORE:  # nobody checks these, so a second model must agree
         _, second, _, item["usable"] = judge(item, picture, others)

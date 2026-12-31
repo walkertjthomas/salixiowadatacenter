@@ -21,7 +21,7 @@ import update  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 ARTICLE = {"date": "2026-12-10", "source": "Test News", "title": "Judge rules on Salix moratorium",
            "url": "https://example.com/judge", "blurb": "A judge ruled Tuesday."}
-TEXT = ("Judge rules on Salix moratorium. A Woodbury County judge ruled Tuesday that Salix has no data center "
+TEXT = ("Judge rules on Salix moratorium. Published December 10, 2026 by Test News. A Woodbury County judge ruled Tuesday that Salix has no data center "
         "moratorium in place. The petition was dismissed on a “technical” point.")
 MINUTES = ("REGULAR MEETING – December 9, 2026 Mayor Nelson opened the regular meeting of the Salix City Council. "
            "Monk motioned to table the annexation. Skidmore (aye), Clayton (naye). The motion failed.")
@@ -171,7 +171,7 @@ class Drafting(unittest.TestCase):
         # Queued (status, reply) pairs for each kind of request. With nothing queued, the stand-in
         # drafts nothing new and passes every claim it is asked to check.
         self.replies = {"timeline": [], "meetings": [], "promises": [], "check": []}
-        self.calls = []
+        self.calls, self.article = [], TEXT + " More background on the case follows here." * 10
         kinds = {update.RULES: "timeline", update.MEETING_RULES: "meetings",
                  update.PROMISE_RULES: "promises", update.CHECK_RULES: "check"}
         test = self
@@ -190,7 +190,7 @@ class Drafting(unittest.TestCase):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 test.calls.append((self.path, body, self.headers["Authorization"]))
                 if self.path == "/web_fetch":
-                    status, reply = 200, {"content": TEXT}
+                    status, reply = 200, {"content": test.article}
                 else:
                     status, content = answer(body)
                     reply = {"message": {"content": content if isinstance(content, str) else json.dumps(content)}}
@@ -272,6 +272,27 @@ class Drafting(unittest.TestCase):
         update.draft(self.body)
         self.assertEqual(self.saved()["minutes"], self.posted)
         self.assertIn("A motion to table the annexation failed.", self.page())
+
+    def checks(self):
+        return [c[1]["messages"][1]["content"] for c in self.calls if c[0] == "/chat" and "<claim " in c[1]["messages"][1]["content"]]
+
+    def test_checker_sees_the_date_and_what_is_already_published(self):
+        self.replies["timeline"] = [(200, {"entries": [entry()], "status": None})]
+        self.replies["promises"] = [(200, {"updates": [], "new": [{
+            "article": 1, "who": "Google", "text": "Pay all of the city's review costs.", "evidence": ["The petition was dismissed"]}]})]
+        update.draft(self.body)
+        timeline, promise = self.checks()
+        self.assertIn("Published December 10, 2026 by Test News", timeline)
+        self.assertIn("City Council Approves Google MOU", timeline.split("</already-published>")[0])
+        self.assertIn("Pay for independent advisors", promise.split("</already-published>")[0])
+
+    def test_articles_that_cannot_be_read_are_never_used(self):
+        self.article = "Subscribe to read this story about Salix."
+        for run in range(1, update.READ_TRIES + 1):
+            update.draft(self.body)
+            self.assertFalse([c for c in self.calls if c[0] == "/chat"])
+            self.assertEqual(self.saved()["articles"][0]["tries"], run)
+        self.assertTrue(self.saved()["articles"][0]["reviewed"])
 
     def test_second_model_can_reject_a_draft(self):
         self.replies["timeline"] = [(200, {"entries": [entry(), entry(headline="Another ruling today")], "status": None})]

@@ -604,3 +604,5 @@ section#photos .photo { flex: 0 0 min(320px, 80vw); scroll-snap-align: start; }
 .explore a:hover h3, .explore a:focus-visible h3 { color: var(--accent); }
 
 .site-footer { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 6rem; text-align: center; font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); border-top: 1px solid var(--border-color); }
+
+body.dark-mode { color-scheme: dark; }
