@@ -140,6 +140,114 @@
    "hash": "6ce9eb67b7343424"
   },
   {
+   "id": "http://www.loc.gov/item/2017735257/",
+   "image": "https://tile.loc.gov/storage-services/service/pnp/fsa/8a21000/8a21500/8a21524v.jpg",
+   "page": "https://www.loc.gov/item/2017735257/",
+   "title": "Mrs. Andrew Ostermeyer, seventy-six years old, wife of homesteader, Woodbury County, Iowa",
+   "credit": "Russell Lee",
+   "date": "1936",
+   "license": "No known restrictions",
+   "source": "Library of Congress",
+   "place": "Woodbury County",
+   "score": 81,
+   "shows": "An elderly woman in a long striped dress stands outdoors in front of a shingled wall and a metal bed frame.",
+   "tags": [
+    "people",
+    "land"
+   ],
+   "hash": "7f595d2d1d1d5d71"
+  },
+  {
+   "id": "http://www.loc.gov/item/2017735261/",
+   "image": "https://tile.loc.gov/storage-services/service/pnp/fsa/8a21000/8a21500/8a21528v.jpg",
+   "page": "https://www.loc.gov/item/2017735261/",
+   "title": "Front porch of house occupied by Mrs. Mary Kelsheiner and sons, Miller Township, Woodbury County, Iowa",
+   "credit": "Russell Lee",
+   "date": "1936",
+   "license": "No known restrictions",
+   "source": "Library of Congress",
+   "place": "Woodbury County",
+   "score": 81,
+   "shows": "A black and white photograph of the front porch and side of a wooden farmhouse with various items scattered around the yard.",
+   "tags": [
+    "farms",
+    "town"
+   ],
+   "hash": "c945e06664c4c15b"
+  },
+  {
+   "id": "http://www.loc.gov/item/2017735285/",
+   "image": "https://tile.loc.gov/storage-services/service/pnp/cph/3a10000/3a13000/3a13000/3a13002r.jpg",
+   "page": "https://www.loc.gov/item/2017735285/",
+   "title": "The hands of Mrs. Andrew Ostermeyer, wife of a homesteader, Woodbury County, Iowa",
+   "credit": "Russell Lee",
+   "date": "1936",
+   "license": "No known restrictions",
+   "source": "Library of Congress",
+   "place": "Woodbury County",
+   "score": 81,
+   "shows": "A black and white close-up of the weathered, aged hands of a woman wearing a long dress and blouse.",
+   "tags": [
+    "people",
+    "land"
+   ],
+   "hash": "58f8b494b4f0f4f0"
+  },
+  {
+   "id": "http://www.loc.gov/item/2017735329/",
+   "image": "https://tile.loc.gov/storage-services/service/pnp/fsa/8a21000/8a21500/8a21595v.jpg",
+   "page": "https://www.loc.gov/item/2017735329/",
+   "title": "Shed on an abandoned farm in Little Sioux township, Woodbury County, Iowa",
+   "credit": "Russell Lee",
+   "date": "1936",
+   "license": "No known restrictions",
+   "source": "Library of Congress",
+   "place": "Woodbury County",
+   "score": 81,
+   "shows": "A weathered, dilapidated wooden shed with a slanted roof stands among bare trees on an abandoned farm.",
+   "tags": [
+    "farms",
+    "land"
+   ],
+   "hash": "435351c9290f0531"
+  },
+  {
+   "id": "http://www.loc.gov/item/2017763421/",
+   "image": "https://tile.loc.gov/storage-services/service/pnp/fsa/8b30000/8b30000/8b30041v.jpg",
+   "page": "https://www.loc.gov/item/2017763421/",
+   "title": "Building on Theodore F. Frank farm near Anthon, Iowa",
+   "credit": "Russell Lee",
+   "date": "1936",
+   "license": "No known restrictions",
+   "source": "Library of Congress",
+   "place": "Woodbury County",
+   "score": 81,
+   "shows": "A black and white historical photo of a farm with a long low building and a barn surrounded by bare trees and muddy ground.",
+   "tags": [
+    "farms",
+    "land"
+   ],
+   "hash": "4341011319173717"
+  },
+  {
+   "id": "http://www.loc.gov/item/2017768111/",
+   "image": "https://tile.loc.gov/storage-services/service/pnp/fsa/8b30000/8b30000/8b30065v.jpg",
+   "page": "https://www.loc.gov/item/2017768111/",
+   "title": "Anthon, Iowa (vicinity). Frank Moody and family lived in this home on submarginal land for two years",
+   "credit": "Russell Lee",
+   "date": "1937",
+   "license": "No known restrictions",
+   "source": "Library of Congress",
+   "place": "Woodbury County",
+   "score": 81,
+   "shows": "A small, primitive sod house with a wooden roof and door frame set into a grassy mound, with leafless trees in the background.",
+   "tags": [
+    "farms",
+    "land"
+   ],
+   "hash": "035b1337632f1f4f"
+  },
+  {
    "id": "http://www.loc.gov/item/2016630139/",
    "image": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:39300:39321/full/pct:12.5/0/default.jpg",
    "page": "https://www.loc.gov/item/2016630139/",
@@ -172,6 +280,59 @@
     "farms"
    ],
    "hash": "657d6d7534306567"
+  },
+  {
+   "id": "File:Aplodinotus grunniens 591723277.jpg",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Aplodinotus_grunniens_591723277.jpg/960px-Aplodinotus_grunniens_591723277.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Aplodinotus_grunniens_591723277.jpg",
+   "title": "Aplodinotus grunniens 591723277",
+   "credit": "Curtis Meyers",
+   "date": "2025",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "place": "Near Salix",
+   "score": 78,
+   "shows": "A silver-colored fish lying on a dark wooden dock with a small lure in its mouth.",
+   "tags": [
+    "river",
+    "wildlife"
+   ],
+   "hash": "bf8705260e604000"
+  },
+  {
+   "id": "File:US Route 20 in Woodbury County, Iowa.jpg",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/US_Route_20_in_Woodbury_County%2C_Iowa.jpg/960px-US_Route_20_in_Woodbury_County%2C_Iowa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Route_20_in_Woodbury_County,_Iowa.jpg",
+   "title": "US Route 20 in Woodbury County, Iowa",
+   "credit": "TBKS1",
+   "date": "2025",
+   "license": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "place": "Woodbury County",
+   "score": 78,
+   "shows": "A paved highway with road signs for Woodbury County and US Route 20 West, bordered by cornfields and grassy land.",
+   "tags": [
+    "farms",
+    "land"
+   ],
+   "hash": "070e0de47f0f6723"
+  },
+  {
+   "id": "http://www.loc.gov/item/2017763426/",
+   "image": "https://tile.loc.gov/storage-services/service/pnp/fsa/8b30000/8b30000/8b30047v.jpg",
+   "page": "https://www.loc.gov/item/2017763426/",
+   "title": "Christmas dinner in home of Earl Pauley. Near Smithland, Iowa",
+   "credit": "Russell Lee",
+   "date": "1936",
+   "license": "No known restrictions",
+   "source": "Library of Congress",
+   "place": "Woodbury County",
+   "score": 78,
+   "shows": "A man and three small children are seated at a table for a meal inside a rustic wooden building.",
+   "tags": [
+    "people"
+   ],
+   "hash": "0147634515172707"
   },
   {
    "id": "http://www.loc.gov/item/2017810152/",
@@ -302,22 +463,64 @@
  ],
  "elsewhere": [],
  "seen": [
+  "File:Aplodinotus grunniens 591723277.jpg",
   "File:Homes on the Missouri River, Sioux City (32569431788).jpg",
+  "File:ISS045-E-150963 - View of Earth.jpg",
+  "File:ISS059-E-29698 - View of Earth.jpg",
+  "File:Map of Woodbury County, Iowa LOC 2012587713.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1890, Plate 0042.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1890, Plate 0045.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1890, Plate 0048.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1902, Plate 0051.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1902, Plate 0057.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1902, Plate 0061.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1902, Plate 0073.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1902, Plate 0074.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1902, Plate 0087.jpg",
+  "File:Sanborn Fire Insurance Map from Sioux City, Woodbury County, Iowa, 1902, Plate 0089.jpg",
+  "File:Sioux City - Woodbury County Courthouse, Iowa (45793684922).jpg",
+  "File:US Route 20 in Woodbury County, Iowa.jpg",
+  "File:Woodbury County Courthouse, Sioux City, Iowa (Panorama).jpg",
+  "File:Woodbury County, Iowa, 1902.png",
+  "File:WoodburyCountyIowaPop2020.png",
+  "http://www.loc.gov/item/2006675206/",
   "http://www.loc.gov/item/2016630102/",
+  "http://www.loc.gov/item/2016630138/",
   "http://www.loc.gov/item/2016630139/",
+  "http://www.loc.gov/item/2016630140/",
+  "http://www.loc.gov/item/2016630141/",
+  "http://www.loc.gov/item/2017735253/",
+  "http://www.loc.gov/item/2017735254/",
+  "http://www.loc.gov/item/2017735257/",
+  "http://www.loc.gov/item/2017735261/",
   "http://www.loc.gov/item/2017735269/",
   "http://www.loc.gov/item/2017735272/",
   "http://www.loc.gov/item/2017735279/",
+  "http://www.loc.gov/item/2017735285/",
   "http://www.loc.gov/item/2017735286/",
   "http://www.loc.gov/item/2017735288/",
+  "http://www.loc.gov/item/2017735318/",
+  "http://www.loc.gov/item/2017735323/",
   "http://www.loc.gov/item/2017735328/",
+  "http://www.loc.gov/item/2017735329/",
+  "http://www.loc.gov/item/2017763421/",
+  "http://www.loc.gov/item/2017763426/",
+  "http://www.loc.gov/item/2017763430/",
+  "http://www.loc.gov/item/2017763432/",
   "http://www.loc.gov/item/2017763445/",
+  "http://www.loc.gov/item/2017768111/",
   "http://www.loc.gov/item/2017810152/",
   "http://www.loc.gov/item/2017810224/",
   "http://www.loc.gov/item/2017810236/",
   "http://www.loc.gov/item/2017810245/",
   "http://www.loc.gov/item/2017810280/",
   "http://www.loc.gov/item/2017810288/",
-  "http://www.loc.gov/item/2017810318/"
+  "http://www.loc.gov/item/2017810318/",
+  "https://kscj.com/2026/12/28/ung-releases-governance-of-the-soul/",
+  "https://kscj.com/2026/12/30/ung-wraps-up-final-term-as-woodbury-county-supervisor/",
+  "https://kscj.com/2026/12/30/woodbury-officials-sworn-into-office/",
+  "https://siouxcityjournal.com/news/local/government-politics/article_9aba583f-8451-4c81-b19c-21e53a8f1aa2.html",
+  "https://www.ktiv.com/2026/12/29/matthew-ung-woodbury-county-supervisor-releases-book-about-political-corruption-its-causes/",
+  "https://www.ktiv.com/2026/12/30/four-woodbury-county-officials-take-oaths-office/"
  ]
 }
