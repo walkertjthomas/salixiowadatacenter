@@ -94,6 +94,10 @@ class Checks(unittest.TestCase):
         entries, _, dropped = self.parse(entry(evidence=["The mayor resigned over the ruling."]))
         self.assertEqual((entries, dropped), ([], ["Judge finds no moratorium (No matching passage in the source.)"]))
 
+    def test_invisible_look_alike_characters_are_cleaned(self):
+        odd = entry(summary="A judge ruled that Salix has no one\u2011year data\u202fcenter moratorium.")
+        self.assertEqual(self.parse(odd)[0][0]["summary"], "A judge ruled that Salix has no one-year data center moratorium.")
+
     def test_curly_quotes_still_match(self):
         self.assertTrue(self.parse(entry(evidence=['dismissed on a "technical" point']))[0])
 
