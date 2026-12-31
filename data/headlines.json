@@ -88,35 +88,40 @@
       "source": "Sioux City Journal",
       "title": "Sioux City Council approves data center zoning ordinance",
       "url": "https://siouxcityjournal.com/news/local/article_d23a4f80-c795-4e42-979f-14dbd3f70a27.html",
-      "blurb": "The Sioux City Council on Monday approved a zoning ordinance amendment for data centers and cryptocurrency mining."
+      "blurb": "The Sioux City Council on Monday approved a zoning ordinance amendment for data centers and cryptocurrency mining.",
+      "tries": 1
     },
     {
       "date": "2026-12-22",
       "source": "KSCJ 1360",
       "title": "SIOUX CITY COUNCIL PASSES DATA CENTER ORDINANCE AMENDMENT",
       "url": "https://kscj.com/2026/12/22/sioux-city-council-passes-data-center-ordinance-amendment/",
-      "blurb": "THE CITY COUNCIL SPENT MUCH OF THEIR MEETING MONDAY DEBATING AND EVENTUALLY APPROVING AN AMENDED ZONING ORDINANCE FOR DATA CENTERS AND CRYPTOCURRENCY MINING IN SIOUX CITY. THE THIRD READING OF THE AMENDED ORDINANCE WAS APPROVED ON A 3-2 VOTE WITH BOB SCOTT AND JULIE SCHOENHERR VOTING NO. SCHOENHERR,"
+      "blurb": "THE CITY COUNCIL SPENT MUCH OF THEIR MEETING MONDAY DEBATING AND EVENTUALLY APPROVING AN AMENDED ZONING ORDINANCE FOR DATA CENTERS AND CRYPTOCURRENCY MINING IN SIOUX CITY. THE THIRD READING OF THE AMENDED ORDINANCE WAS APPROVED ON A 3-2 VOTE WITH BOB SCOTT AND JULIE SCHOENHERR VOTING NO. SCHOENHERR,",
+      "reviewed": true
     },
     {
       "date": "2026-12-19",
       "source": "Sioux City Journal",
       "title": "State board dismisses two complaints against City of Salix, one still pending",
       "url": "https://siouxcityjournal.com/news/local/article_966138a0-863d-415c-89f5-9f69b4407716.html",
-      "blurb": "The Iowa Public Information Board has denied two complaints filed against the City of Salix. An additional complaint was accepted by the board in September and is still pending."
+      "blurb": "The Iowa Public Information Board has denied two complaints filed against the City of Salix. An additional complaint was accepted by the board in September and is still pending.",
+      "tries": 1
     },
     {
       "date": "2026-12-18",
       "source": "KCAU 9 News",
       "title": "Iowa Public Information Board dismisses complaints regarding Salix City Council",
       "url": "https://www.kcau9.com/news/local-news/iowa-public-information-board-dismisses-complaints-regarding-salix-city-council/",
-      "blurb": "The Iowa Public Information Board (IPIB) has dismissed claims made by an individual stating that the Salix City Council changed meeting minutes without approval."
+      "blurb": "The Iowa Public Information Board (IPIB) has dismissed claims made by an individual stating that the Salix City Council changed meeting minutes without approval.",
+      "reviewed": true
     },
     {
       "date": "2026-12-16",
       "source": "KSCJ 1360",
       "title": "PathOne Data Centers gets first permit in northwest Iowa",
       "url": "https://kscj.com/2026/12/16/pathone-data-centers-gets-first-permit-in-northwest-iowa/",
-      "blurb": "A company developing small and mid-sized data centers has secured a conditional use permit for a site in northwest Iowa. Gyles Uhlenhopp, a representative of PathOne Data Centers, says his company has identified potential partners and would explore working with local businesses that have expressed i"
+      "blurb": "A company developing small and mid-sized data centers has secured a conditional use permit for a site in northwest Iowa. Gyles Uhlenhopp, a representative of PathOne Data Centers, says his company has identified potential partners and would explore working with local businesses that have expressed i",
+      "reviewed": true
     },
     {
       "date": "2026-12-11",
@@ -132,7 +137,7 @@
       "title": "Google presents initial data center site study results to Salix",
       "url": "https://siouxcityjournal.com/news/local/government-politics/article_476dffa6-3dd5-4e9a-a2c8-72166981cd2c.html",
       "blurb": "Theo Robinson, an environmental analyst with Kimley-Horn, presented the three field studies conducted on site: a phase one environmental site assessment, wetland and streams delineation study, and a threatened and endangered species study.",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-12-11",
@@ -140,7 +145,7 @@
       "title": "Google addresses improperly installed traffic study cameras in Salix",
       "url": "https://siouxcityjournal.com/news/local/article_171ffd26-6400-476e-8fa7-4d5f2e0f32d0.html",
       "blurb": "A Google representative addressed the installation of traffic cameras in Salix last month, stating they \"missed the mark.\"",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-12-10",
@@ -148,7 +153,7 @@
       "title": "Woodbury County Board of Supervisors to hear from Google in January",
       "url": "https://siouxcityjournal.com/news/local/government-politics/article_fd48440e-6009-4c99-b7ba-4d6a87b399d5.html",
       "blurb": "Google will talk about the proposed data center project in Salix at the Woodbury County Board of Supervisors meeting on Jan. 26.",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-12-10",
@@ -156,7 +161,7 @@
       "title": "UPDATED: Judge rules no data center moratorium exists in Salix",
       "url": "https://siouxcityjournal.com/news/local/crime-courts/article_5328a759-fa59-4d8e-934f-f8ae67062445.html",
       "blurb": "Salix Guardian Alliance, an association of local residents supporting the adoption of a moratorium on the development of data centers, in September filed the petition seeking a declaratory judgment that a one-year moratorium had been approved and was in place.",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-12-09",
@@ -249,7 +254,7 @@
       "title": "Surveillance cameras 'illegally' installed in county right-of-way in Salix for 'proposed data center'",
       "url": "https://siouxcityjournal.com/news/local/government-politics/article_eaa7b05d-c0bb-4c74-8f65-a76489330889.html",
       "blurb": "Woodbury County Supervisor Mark Nelson said 16 cameras were installed on county right-of-way around Salix without permission by 'National Data and Survey Services' who are working 'on behalf of the team preparing the traffic impact study for the proposed data…",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-11-18",
@@ -257,7 +262,7 @@
       "title": "Company who installed cameras for traffic study Salix provides clarification",
       "url": "https://siouxcityjournal.com/news/local/article_d33b5f2d-9bc5-4e77-82d9-80021d49abe2.html",
       "blurb": "The company responsible for installing traffic camera on roads surrounding Salix said county and state traffic study requirements did not identify permitting needs but are working with the county moving forward.",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-11-17",
@@ -280,7 +285,7 @@
       "title": "Woodbury County holds town hall in Salix regarding future data center regulations",
       "url": "https://siouxcityjournal.com/news/local/government-politics/article_405355e8-84bd-41ad-bd98-39eec1886456.html",
       "blurb": "\"We're here, coming out closer to your neighborhoods, all across the county, to try to glean as much information as possible,\" said Daniel Priestley, Woodbury County zoning coordinator. \"We spend a lot of time and take it very serious to…",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-11-08",
@@ -331,7 +336,7 @@
       "title": "What to know about Google's proposed memorandum of understanding with Salix",
       "url": "https://siouxcityjournal.com/news/local/government-politics/article_69783e61-20a5-43a9-beb0-068e376a22ac.html",
       "blurb": "The City of Salix has approved a memorandum of understanding with Google regarding a proposed data center on the outskirts of town. Here are a few things to know about the agreement.",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-10-17",
@@ -347,7 +352,7 @@
       "title": "Salix City Council approves Google proposal for data center review, Google provides update",
       "url": "https://siouxcityjournal.com/news/local/government-politics/article_3dfb17e0-7e31-447e-9cf2-39f02c98650c.html",
       "blurb": "The Salix City Council approved a proposal from Google to pay for all costs incurred by the city to review a possible data center. Trent Fellers, public affairs manager for Google’s data centers in Nebraska and Iowa, also provided the…",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-10-16",
@@ -355,7 +360,7 @@
       "title": "City of Salix confirms there is no data center moratorium in place",
       "url": "https://siouxcityjournal.com/news/local/government-politics/article_4656089f-f466-4f46-b6ba-9979d4b86aaa.html",
       "blurb": "The Salix City Council approved a resolution on Wednesday stating no data center moratorium is in place. Whether or not an initial vote in July put a data center moratorium in place has been a contentious topic.",
-      "tries": 1
+      "tries": 2
     },
     {
       "date": "2026-09-21",
