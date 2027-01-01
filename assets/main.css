@@ -567,6 +567,17 @@ body.dark-mode { --dc: #338ced; --salix: #e76624; }
     }
 }
 
+/* Council meeting videos on the home page */
+.meeting-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #000; }
+.video-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.video-item { display: grid; grid-template-columns: 120px 1fr; gap: 0.9rem; align-items: start; padding: 0.6rem; border: 2px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-muted); text-decoration: none; font-size: 0.9rem; line-height: 1.45; }
+.video-item:hover, .video-item.current { border-color: var(--accent); }
+.video-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.video-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block; }
+.video-item strong { display: block; color: var(--text-color); font-size: 1rem; }
+.video-full { display: inline-block; margin: 0.4rem 0 0 0.6rem; font-size: 0.85rem; color: var(--accent); }
+.video-credit { margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
+
 /* Photo gallery: a grid on its own page, a strip to scroll sideways on the home page */
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin: 1.5rem 0; }
 .photo { margin: 0; }

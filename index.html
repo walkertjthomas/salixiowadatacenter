@@ -23,7 +23,7 @@
     <meta property="twitter:title" content="Salix, Iowa Data Center Project - Protect Salix">
     <meta property="twitter:description" content="Siouxland deserves transparency, clean water, no noise, and fair benefits. Learn about resource demands, verified news, and ways to take action.">
 
-    <link rel="stylesheet" href="assets/main.css?v=7">
+    <link rel="stylesheet" href="assets/main.css?v=8">
     
     <!-- Core Loader & Navigation Scripts -->
     <script src="assets/nav.js"></script>
@@ -53,25 +53,6 @@
              ========================================== -->
         <section id="home">
 
-            <!-- Dramatic Auto-Play Video Header (90% width, 5% side gutters) -->
-            <div class="video-hero-spotlight" style="width: 90%; margin: 1rem auto 3.5rem auto; text-align: center;">
-                <video 
-                    autoplay 
-                    muted 
-                    loop 
-                    playsinline 
-                    controls 
-                    preload="metadata"
-                    style="width: 100%; height: auto; border-radius: 8px; box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.35); border: 1px solid var(--border-color); display: block;"
-                >
-                    <source src="assets/Salix%20Council%20Meeting%2010%2014%2026%20Computer%20Generated%20Closed%20Caption%20HD%201080p_705_973.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <p class="image-caption" style="margin-top: 0.75rem; font-size: 0.95rem; color: var(--text-muted);">
-                    <a href="https://youtu.be/iPmjooDoqnU?si=3FhkqZNpygr6_24v&t=705" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline; font-weight: 500; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Salix City Council Meeting (October 14, 2026)</a> &bull; Closed Caption Video Archive
-                </p>
-            </div>
-
             <!-- Original Opening Hero -->
             <div class="hero-container">
                 <h1>Salix, Iowa Data Center</h1>
@@ -97,6 +78,39 @@
              2. LATEST NEWS AND COUNCIL MEETINGS (from news.html)
              ========================================== -->
         <section id="news" data-src="news.html" data-part="news-latest"></section>
+
+        <hr>
+
+        <!-- ==========================================
+             COUNCIL MEETING VIDEOS
+             Newest first. To add one, copy an <li> to the top of the list, then
+             change the <video> poster, source and captions to match it.
+             ========================================== -->
+        <section id="videos">
+            <h2>From the Council Meetings</h2>
+            <video id="meeting-video" class="meeting-video" controls playsinline preload="none" poster="assets/images/council-2026-12-09.jpg" aria-label="Council meeting video">
+                <source src="assets/salix-council-2026-12-09.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English" src="assets/salix-council-2026-12-09.vtt">
+                Your browser cannot play this video. Use the links below.
+            </video>
+            <ol class="video-list" aria-label="Videos, in the order they play">
+                <li>
+                    <a class="video-item" href="assets/salix-council-2026-12-09.mp4" data-poster="assets/images/council-2026-12-09.jpg" data-captions="assets/salix-council-2026-12-09.vtt">
+                        <img src="assets/images/council-2026-12-09.jpg" alt="" loading="lazy">
+                        <span><strong>"We will not stay here"</strong>A young resident speaks to the council about the data center. December 9, 2026 (3:35)</span>
+                    </a>
+                    <a class="video-full" href="https://youtu.be/9QFczowagdM?t=985" target="_blank" rel="noopener noreferrer">Watch the full meeting</a>
+                </li>
+                <li>
+                    <a class="video-item" href="assets/Salix%20Council%20Meeting%2010%2014%2026%20Computer%20Generated%20Closed%20Caption%20HD%201080p_705_973.mp4" data-poster="assets/images/council-2026-10-14.jpg">
+                        <img src="assets/images/council-2026-10-14.jpg" alt="" loading="lazy">
+                        <span><strong>October council meeting</strong>From the night the council approved its agreement with Google. October 14, 2026 (4:28)</span>
+                    </a>
+                    <a class="video-full" href="https://youtu.be/iPmjooDoqnU?t=705" target="_blank" rel="noopener noreferrer">Watch the full meeting</a>
+                </li>
+            </ol>
+            <p class="video-credit">Recordings courtesy of Kevin Hurley, Riverbend Video Production.</p>
+        </section>
 
         <hr>
 
@@ -190,6 +204,7 @@
     <script src="assets/lightbox.js"></script>
     <script src="assets/news.js"></script>
     <script src="assets/photos.js"></script>
+    <script src="assets/videos.js"></script>
     <script src="assets/components.js"></script>
 </body>
 </html>

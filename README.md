@@ -45,4 +45,6 @@ To pause everything, open **Actions**, choose the job, then the **...** menu, th
 
 Edit any page as usual, but keep the `<!-- NAME:START -->` and `<!-- NAME:END -->` comments. Text between the `HEADLINES`, `PROMISES` and `PHOTOS` markers is replaced by the jobs. To change a promise, edit `data/promises.json`, then run `python tools/update.py promises`. To remove a photo, delete it from `photos` in `data/photos.json` but leave it in `seen`.
 
+To add a council meeting video, put the `.mp4` in `assets/` (keep it under about 15 MB) and follow the note above the video list in `index.html`. The first video in the list is the one shown.
+
 To test changes: `python -m unittest discover -s tools`
