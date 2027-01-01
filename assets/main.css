@@ -576,6 +576,10 @@ body.dark-mode { --dc: #338ced; --salix: #e76624; }
 .video-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block; }
 .video-item strong { display: block; color: var(--text-color); font-size: 1rem; }
 .video-full { display: inline-block; margin: 0.4rem 0 0 0.6rem; font-size: 0.85rem; color: var(--accent); }
+.video-list li[hidden] { display: none; }
+.video-more { margin-top: 1rem; padding: 0.55rem 1.1rem; border: 2px solid var(--border-color); border-radius: 999px; background: var(--card-bg); color: var(--text-color); font: inherit; font-size: 0.95rem; cursor: pointer; }
+.video-more:hover { border-color: var(--accent); }
+.video-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .video-credit { margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted); }
 
 /* Photo gallery: a grid on its own page, a strip to scroll sideways on the home page */

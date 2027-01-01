@@ -6,6 +6,26 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!player || !items.length) return;
     let current = 0;
 
+    // Keep the list short until someone asks for all of it, or the queue reaches a hidden video
+    const SHOWN = 6;
+    const extra = items.slice(SHOWN).map(item => item.closest('li'));
+    const more = document.createElement('button');
+    function showAll() {
+        extra.forEach(li => { li.hidden = false; });
+        more.remove();
+    }
+    if (extra.length) {
+        extra.forEach(li => { li.hidden = true; });
+        more.type = 'button';
+        more.className = 'video-more';
+        more.textContent = `Show all ${items.length} videos`;
+        more.addEventListener('click', () => {
+            showAll();
+            items[SHOWN].focus();
+        });
+        document.querySelector('.video-list').after(more);
+    }
+
     function mark() {
         items.forEach((item, i) => {
             item.classList.toggle('current', i === current);
@@ -17,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function show(index) {
         const item = items[index];
         current = index;
+        if (extra.length && index >= SHOWN) showAll();
         mark();
         player.querySelectorAll('track').forEach(track => track.remove());
         player.poster = item.dataset.poster;
