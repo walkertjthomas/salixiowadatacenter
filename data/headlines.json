@@ -89,7 +89,8 @@
       "title": "Sioux City Council approves data center zoning ordinance",
       "url": "https://siouxcityjournal.com/news/local/article_d23a4f80-c795-4e42-979f-14dbd3f70a27.html",
       "blurb": "The Sioux City Council on Monday approved a zoning ordinance amendment for data centers and cryptocurrency mining.",
-      "tries": 2
+      "tries": 3,
+      "reviewed": true
     },
     {
       "date": "2026-12-22",
@@ -105,7 +106,8 @@
       "title": "State board dismisses two complaints against City of Salix, one still pending",
       "url": "https://siouxcityjournal.com/news/local/article_966138a0-863d-415c-89f5-9f69b4407716.html",
       "blurb": "The Iowa Public Information Board has denied two complaints filed against the City of Salix. An additional complaint was accepted by the board in September and is still pending.",
-      "tries": 2
+      "tries": 3,
+      "reviewed": true
     },
     {
       "date": "2026-12-18",
